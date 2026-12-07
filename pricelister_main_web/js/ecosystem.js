@@ -1,5 +1,5 @@
 /**
- * PRICELISTER ECOSYSTEM INTERACTIVE CONTROLLER (pricelister.com)
+ * PRICELISTER ECOSYSTEM INTERACTIVE CONTROLLER (pricelister-one.vercel.app)
  * Zero-Jump Fixed Header, rAF GPU Scroll Progress, Hover-Intent & Click Dropdowns,
  * Hardware-Accelerated Mobile Drawer, Topology Inspector, Tabs, TOC Scroll-Spy,
  * FAQ Accordions, Copy-to-Clipboard, and Smooth Minimal Scroll Reveal.
