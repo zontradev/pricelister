@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Android App Guide</title>
+    <meta name="description"
+        content="Complete user and operational manual for the PriceLister Android app: offline mode, Google cloud sync, camera barcode scanning, customer and B2B invoicing, thermal receipts, Z-Reports, Excel/PDF exports, and team permissions.">
+    <link rel="canonical" href="https://pricelister-one.vercel.app/guide.html">
+    <link rel="icon" type="image/png" href="assets/pricelister-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/ecosystem.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to documentation content</a>
+
+    <!-- FIXED GLASS HEADER -->
+    <div class="site-header-wrap">
+        <header id="site-header" class="site-header" role="banner">
+            <a href="index.html" class="brand-link" aria-label="PriceLister Ecosystem Home">
+                <div class="brand-mark"><img src="assets/pricelister-logo.png" alt="PriceLister emblem" width="34"
+                        height="34"></div>
+                <div class="brand-text-col">
+                    <span class="brand-title">PriceLister</span>
+                    <span class="brand-sub">pricelister-one.vercel.app • Ecosystem</span>
+                </div>
+            </a>
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Application</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="index.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                    <polyline points="2 17 12 22 22 17"></polyline>
+                                    <polyline points="2 12 12 17 22 12"></polyline>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Application Overview</span><span
+                                    class="dropdown-link-desc">1-Database multi-platform ecosystem hub</span></span>
+                        </a>
+                        <a href="index.html#platforms" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Connected Platforms</span><span
+                                    class="dropdown-link-desc">Android, SaaS Console, Desktop &amp; iOS</span></span>
+                        </a>
+                        <a href="index.html#playstore" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Play Store &amp; Android</span><span
+                                    class="dropdown-link-desc">Mobile edition branding &amp; verification</span></span>
+                        </a>
+                        <a href="index.html#download" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Desktop Download Center</span><span
+                                    class="dropdown-link-desc">Windows, macOS &amp; Linux release channels</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger active" aria-expanded="false"
+                        aria-haspopup="true">
+                        <span>Documentation</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="guide.html" class="dropdown-link active" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Android App Guide</span><span
+                                    class="dropdown-link-desc">Mobile catalog, barcode scanner, billing &amp; offline
+                                    sync</span></span>
+                        </a>
+                        <a href="consoleguide.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Web SaaS Console Guide</span><span
+                                    class="dropdown-link-desc">pricelister.co • Analytics, EMI, Automation &amp;
+                                    Storefront</span></span>
+                        </a>
+                        <a href="desktopguide.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                    <path d="M2 14h20"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Desktop Workstation Guide</span><span
+                                    class="dropdown-link-desc">Win / macOS / Linux • Thermal printing &amp; counter
+                                    POS</span></span>
+                        </a>
+                        <a href="security.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Security &amp; Privacy Brief</span><span
+                                    class="dropdown-link-desc">OAuth 2.0, Encryption, Workspace Isolation &amp;
+                                    Roles</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Trust &amp; Legal</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="privacy.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Privacy Policy</span><span
+                                    class="dropdown-link-desc">Play Store Data Safety &amp; Google Account
+                                    Privacy</span></span>
+                        </a>
+                        <a href="terms.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Terms &amp; Conditions</span><span
+                                    class="dropdown-link-desc">Workspace Governance, Ownership &amp; Service
+                                    Terms</span></span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="header-cta-group">
+                <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary btn-pill">
+                    <span>Open Web Console</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
+                <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation menu"
+                    aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <circle cx="5" cy="7" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="7" x2="20" y2="7"></line>
+                        <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="12" x2="20" y2="12"></line>
+                        <circle cx="5" cy="17" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Full Screen Navigation Options">
+        <div class="mobile-drawer-head">
+            <div class="brand-link">
+                <div class="brand-mark"><img src="assets/pricelister-logo.png" alt="PriceLister" width="34" height="34">
+                </div>
+                <div class="brand-text-col"><span class="brand-title">PriceLister</span><span
+                        class="brand-sub">Documentation</span></div>
+            </div>
+            <button type="button" id="mobile-menu-close" class="mobile-menu-btn" style="display:inline-flex;"
+                aria-label="Close navigation menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-drawer-body">
+            <div class="mobile-nav-group-label">Platform Guides</div>
+            <a href="index.html" class="mobile-nav-link">Ecosystem Home <span>&rarr;</span></a>
+            <a href="guide.html" class="mobile-nav-link active">Android App Guide <span>&rarr;</span></a>
+            <a href="consoleguide.html" class="mobile-nav-link">Web SaaS Console Guide <span>&rarr;</span></a>
+            <a href="desktopguide.html" class="mobile-nav-link">Desktop Application Guide <span>&rarr;</span></a>
+            <a href="security.html" class="mobile-nav-link">Security &amp; Privacy Brief <span>&rarr;</span></a>
+            <div class="mobile-nav-group-label">Compliance</div>
+            <a href="privacy.html" class="mobile-nav-link">Privacy Policy <span>&rarr;</span></a>
+            <a href="terms.html" class="mobile-nav-link">Terms &amp; Conditions <span>&rarr;</span></a>
+            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+                    style="width:100%;">Launch Console (pricelister.co)</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- DOC HEADER -->
+    <section class="doc-hero blueprint-grid">
+        <div class="eco-container">
+            <div class="doc-breadcrumb">
+                <a href="index.html">Ecosystem Home</a>
+                <span>/</span>
+                <span>Platform Manuals</span>
+                <span>/</span>
+                <span style="color:var(--ink-primary);">Android App Guide</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                <img src="assets/pricelister-playstore.webp" alt="PriceLister Android Icon" width="54" height="54"
+                    style="border-radius:12px; border:1px solid var(--border-hairline);">
+                <div>
+                    <h1
+                        style="font-size:clamp(1.75rem, 3.2vw, 2.45rem); font-weight:800; letter-spacing:-0.03em; margin:0;">
+                        PriceLister Android App — User &amp; Operations Guide</h1>
+                    <p class="doc-hero-lead">Complete functional manual for managing catalogs, barcodes, billing,
+                        reports, and team workspaces on PriceLister for Android.</p>
+                </div>
+            </div>
+            <div class="doc-meta-bar">
+                <span class="status-badge badge-sage">Android 8.0+ Compatible</span>
+                <span class="mono-tag">Offline-First + Cloud Sync</span>
+                <span class="mono-tag">Google Sign-In Supported</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOC BODY -->
+    <main id="main-content" class="eco-container">
+        <div class="doc-layout">
+            <aside class="doc-sidebar" aria-label="Android Guide Table of Contents">
+                <div class="toc-search-wrap">
+                    <svg class="toc-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="toc-filter-input" class="toc-search-input"
+                        placeholder="Filter guide sections..." aria-label="Filter guide sections">
+                </div>
+
+                <div class="toc-title">On This Page</div>
+                <ul class="toc-list">
+                    <li><a href="#overview" class="toc-link active">1. Offline &amp; Cloud Modes</a></li>
+                    <li><a href="#onboarding" class="toc-link">2. First-Run Setup &amp; Themes</a></li>
+                    <li><a href="#catalog" class="toc-link">3. Product Catalog &amp; Layouts</a></li>
+                    <li><a href="#scanner" class="toc-link">4. Barcode &amp; QR Scanning</a></li>
+                    <li><a href="#invoicing" class="toc-link">5. Dual Customer &amp; B2B Invoices</a></li>
+                    <li><a href="#exports" class="toc-link">6. Receipts, Z-Reports &amp; Exports</a></li>
+                    <li><a href="#tools" class="toc-link">7. Utility Tools &amp; Daily Alerts</a></li>
+                    <li><a href="#workspaces" class="toc-link">8. Team Workspaces &amp; Roles</a></li>
+                    <li><a href="#settings" class="toc-link">9. Settings, Privacy &amp; Permissions</a></li>
+                </ul>
+            </aside>
+
+            <article class="doc-article">
+                <section id="overview" class="doc-section-card">
+                    <h2>1. Dual-Mode Operation: Offline Continuity &amp; Cloud Sync</h2>
+                    <p>
+                        PriceLister for Android is designed for real-world shops, warehouses, and mobile field teams
+                        where internet connections are not always guaranteed. Your product catalog, categories, and
+                        invoices remain stored locally on your device so daily billing never stalls.
+                    </p>
+                    <div class="grid-2" style="margin:1.15rem 0;">
+                        <div class="callout callout-sage" style="margin:0;">
+                            <div class="callout-title">Offline Mode (No Account Needed)</div>
+                            Start immediately without signing in. All products, categories, invoices, PDF receipts,
+                            Excel exports, and margin calculations run 100% locally on your phone with zero cloud
+                            transmission.
+                        </div>
+                        <div class="callout" style="margin:0;">
+                            <div class="callout-title">Cloud Workspace Mode (Google Sign-In)</div>
+                            Sign in with your Google Account to create or join a private multi-user Workspace,
+                            automatically backing up your catalog and syncing live with other team phones and
+                            <code>pricelister.co</code>.
+                        </div>
+                    </div>
+                </section>
+
+                <section id="onboarding" class="doc-section-card">
+                    <h2>2. First-Run Onboarding &amp; Visual Personalization</h2>
+                    <p>
+                        On first launch, PriceLister guides you through a focused setup flow so the interface matches
+                        your business type:
+                    </p>
+                    <ol>
+                        <li><strong>Welcome Walkthrough:</strong> Introduces Smart Inventory &amp; Pricing, Fast
+                            Customer &amp; B2B Billing, Live Analytics &amp; Profit Clarity, and Team Workspace Sync.
+                        </li>
+                        <li><strong>Industry Selection:</strong> Pick from 12 commercial sectors including E-commerce,
+                            Retail &amp; Supermarket, Wholesale &amp; Distribution, Electronics &amp; Gadgets, Pharmacy
+                            &amp; Healthcare, Fashion &amp; Apparel, Manufacturing, Restaurant &amp; Food, IT &amp; SaaS
+                            Services, Hardware &amp; Construction, Automotive &amp; Parts, and General Trading.</li>
+                        <li><strong>Appearance &amp; Color Skins:</strong> Choose Light, Dark, or System mode alongside
+                            curated professional color themes designed for long hours of readability.</li>
+                        <li><strong>Currency &amp; Date Localization:</strong> Set your local currency symbol and
+                            preferred date format (Day-First or Month-First).</li>
+                        <li><strong>Optional Workspace Connection:</strong> Link a Google Account to collaborate with
+                            staff, or skip and continue purely offline.</li>
+                    </ol>
+                </section>
+
+                <section id="catalog" class="doc-section-card">
+                    <h2>3. Product Catalog, 4-Tier Pricing &amp; Adaptive Layouts</h2>
+                    <p>
+                        Browse your inventory with instant search, category chips, sorting options, and six switchable
+                        view densities tailored to both small phones and large Android tablets:
+                    </p>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.15rem;">
+                        <span class="mono-tag">Small List</span>
+                        <span class="mono-tag">Standard List</span>
+                        <span class="mono-tag">2&times;2 Grid</span>
+                        <span class="mono-tag">4&times;4 Grid</span>
+                        <span class="mono-tag">6&times;6 Grid</span>
+                        <span class="mono-tag">8&times;8 Grid</span>
+                    </div>
+                    <h3>What Each Product Record Tracks</h3>
+                    <div class="table-scroll">
+                        <table class="eco-table">
+                            <thead>
+                                <tr>
+                                    <th>Capability</th>
+                                    <th>Details Supported</th>
+                                    <th>Commercial Benefit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>4-Tier Pricing</strong></td>
+                                    <td>Wholesale Base, Cost Price, Selling Price, and MRP</td>
+                                    <td>Computes accurate profit margins while hiding purchase cost from restricted
+                                        staff.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Stock &amp; Expiry</strong></td>
+                                    <td>Quantity on hand, manufacturing date, and expiry date</td>
+                                    <td>Triggers automated low-stock and upcoming expiry alerts before shelves run dry.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Product Variations</strong></td>
+                                    <td>Size, flavor, and variant-specific barcodes</td>
+                                    <td>Keeps multiple sizes or flavors organized cleanly under one master item.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Alternative Substitutes</strong></td>
+                                    <td>Linked backup products with custom color markers</td>
+                                    <td>Helps counter staff offer immediate replacements when primary items sell out.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="scanner" class="doc-section-card">
+                    <h2>4. Camera Barcode &amp; QR Code Engine</h2>
+                    <p>
+                        Speed up stock entry and checkout using your Android device's camera alongside built-in code
+                        generators:
+                    </p>
+                    <ul>
+                        <li><strong>Instant Camera Scan:</strong> Scan EAN, UPC, Code 128, and QR codes directly when
+                            adding new products or searching inventory.</li>
+                        <li><strong>On-Device Processing:</strong> Camera frames are analyzed strictly on your phone to
+                            read barcodes—video frames are never recorded or uploaded.</li>
+                        <li><strong>Built-In Barcode &amp; QR Generator:</strong> Create scannable barcodes and QR codes
+                            directly inside the Utility Tools menu.</li>
+                    </ul>
+                </section>
+
+                <section id="invoicing" class="doc-section-card">
+                    <h2>5. Dual Invoicing System (Customer POS &amp; B2B)</h2>
+                    <p>
+                        Manage retail walk-in sales and formal business-to-business billing in separate, purpose-built
+                        workflows:
+                    </p>
+                    <ul>
+                        <li><strong>Customer Invoices:</strong> Fast checkout with customer name/phone, item quantities,
+                            percentage discounts, custom price adjustments, and Paid / Unpaid status tracking.</li>
+                        <li><strong>Business B2B Invoices:</strong> Link Business Issuer profiles and B2B Client
+                            profiles with tax percentages, shipping charges, and business invoice numbering.</li>
+                        <li><strong>Accurate Historical Profit:</strong> Each invoice remembers the product cost at the
+                            exact time of sale, keeping past profit reports accurate even if purchase costs change
+                            later.</li>
+                        <li><strong>Multi-Selection &amp; Archiving:</strong> Select multiple invoices to archive,
+                            export, or manage in bulk.</li>
+                    </ul>
+                </section>
+
+                <section id="exports" class="doc-section-card">
+                    <h2>6. Thermal Receipts, Z-Reports, Excel &amp; PDF Exports</h2>
+                    <p>
+                        Generate clean, print-ready commercial documents right from your phone:
+                    </p>
+                    <div class="grid-2">
+                        <div class="callout" style="margin:0;">
+                            <div class="callout-title">Receipt Branding &amp; Preview</div>
+                            Customize your shop logo, receipt title, shop name, phone number, customer detail
+                            visibility, and closing thank-you note before printing or sharing.
+                        </div>
+                        <div class="callout" style="margin:0;">
+                            <div class="callout-title">Dashboard Z-Report PDFs</div>
+                            Select any custom date range to generate branded PDF sales and profit summaries with your
+                            own header, subtitle, logo, and optional watermark.
+                        </div>
+                    </div>
+                    <p style="margin-top:1rem;">
+                        Full catalog and invoice datasets can also be exported as formatted Excel (<code>.xlsx</code>)
+                        workbooks or PDF price lists, and re-imported from spreadsheets anytime with zero lock-in.
+                    </p>
+                </section>
+
+                <section id="tools" class="doc-section-card">
+                    <h2>7. Utility Tools &amp; Automated Sales Summaries</h2>
+                    <p>
+                        Open the side navigation drawer to access built-in business calculators and scheduled digests:
+                    </p>
+                    <ul>
+                        <li><strong>Profit Calculator:</strong> Evaluate margins and markups quickly (automatically
+                            restricted for team members without cost/profit access).</li>
+                        <li><strong>EMI Planner:</strong> Calculate monthly installment plans for financed customer
+                            purchases.</li>
+                        <li><strong>Standard Calculator, QR &amp; Barcode Generators:</strong> Always one tap away
+                            inside Utility Tools.</li>
+                        <li><strong>Daily &amp; Monthly Report Notifications:</strong> Optional local background alerts
+                            summarizing daily and monthly sales performance.</li>
+                    </ul>
+                </section>
+
+                <section id="workspaces" class="doc-section-card">
+                    <h2>8. Multi-User Team Workspaces &amp; In-App Mailbox</h2>
+                    <p>
+                        Connect multiple Android devices and <code>pricelister.co</code> browser sessions into one
+                        shared Workspace while keeping strict control over staff permissions:
+                    </p>
+                    <ul>
+                        <li><strong>Team Collaboration:</strong> Create a Workspace or accept invitations via the in-app
+                            Mailbox.</li>
+                        <li><strong>Granular Staff Controls:</strong> Hide purchase costs and profit figures from
+                            workers, restrict adding, editing, or deleting items, or temporarily pause a staff member's
+                            access with custom start/end windows.</li>
+                    </ul>
+                </section>
+
+                <section id="settings" class="doc-section-card">
+                    <h2>9. Settings, Device Permissions &amp; Privacy</h2>
+                    <p>
+                        Settings are organized across Appearance, Currency, List Display, Product Management, Industry
+                        Preferences, Invoice Management, Alert &amp; Discount Rules, System, Cloud Sync, and About &amp;
+                        Support.
+                    </p>
+                    <div class="callout callout-sage">
+                        <div class="callout-title">Play Store Privacy &amp; Session Safety</div>
+                        PriceLister uses zero third-party ad networks. Camera access is requested solely for barcode
+                        scanning and optional product photos; notifications are optional for business alerts; and
+                        signing out or switching workspaces immediately clears cached session data from device memory.
+                    </div>
+                </section>
+
+                <!-- Research Pager -->
+                <nav class="research-pager" aria-label="Guide Pagination">
+                    <a href="index.html" class="pager-card">
+                        <span class="pager-dir">&larr; Previous</span>
+                        <span class="pager-name">Ecosystem Overview</span>
+                    </a>
+                    <a href="consoleguide.html" class="pager-card pager-card-next">
+                        <span class="pager-dir">Next Guide &rarr;</span>
+                        <span class="pager-name">Web SaaS Console Guide</span>
+                    </a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="eco-container">
+            <div class="footer-bottom" style="border-top:none; padding-top:0;">
+                <div>&copy; <span class="js-current-year">2026</span> PriceLister Ecosystem
+                    (<code>pricelister-one.vercel.app</code>).</div>
+                <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms &amp; Conditions</a>
+                    <a href="security.html">Security Brief</a>
+                    <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer">pricelister.co</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/ecosystem.js"></script>
+</body>
+
+</html>
