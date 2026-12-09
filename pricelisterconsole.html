@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1F6E4F">
+    <title>Web SaaS Console Manual — Price Lister (pricelister.co)</title>
+    <meta name="description"
+        content="Dedicated command manual for the Price Lister Web SaaS Console (pricelister.co): Relational Insights, 300-row Market Inserter, WhatsApp Storefront, Red Invoices, Shipping/Customs, EMI Ledger, Automation, and RBAC.">
+    <link rel="icon" type="image/svg+xml" href="assets/Web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/omniverse.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to Console manual</a>
+
+    <div class="site-header-wrap">
+        <header id="site-header" class="site-header" role="banner">
+            <a href="index.html" class="brand-link" aria-label="Price Lister Application Home">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister official emblem" width="38"
+                        height="38"></div>
+                <div class="brand-text-col">
+                    <span class="brand-title">Price Lister</span>
+                    <span class="brand-sub">Web SaaS Console Manual</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Application</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="index.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Application Overview</span><span
+                                    class="dropdown-link-desc">Introduction, story, trust &amp; platforms</span></span>
+                        </a>
+                        <a href="index.html#platforms" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Platforms &amp; Downloads</span><span
+                                    class="dropdown-link-desc">Choose your device &amp; start immediately</span></span>
+                        </a>
+                        <a href="subscription.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Subscription Plans</span><span
+                                    class="dropdown-link-desc">Free offline foundation &amp; Cloud tiers</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="platforms.html" class="nav-item-link">Platforms View</a>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger active" aria-expanded="false"
+                        aria-haspopup="true">
+                        <span>Guide</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="pricelisterapp.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Android App Manual</span><span
+                                    class="dropdown-link-desc">pricelisterapp.html • Mobile POS &amp; offline
+                                    sync</span></span>
+                        </a>
+                        <a href="pricelisterconsole.html" class="dropdown-link active" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Web SaaS Console Manual</span><span
+                                    class="dropdown-link-desc">pricelisterconsole.html • Browser enterprise
+                                    suite</span></span>
+                        </a>
+                        <a href="pricelisterios.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">iOS Companion Guide</span><span
+                                    class="dropdown-link-desc">pricelisterios.html • iPhone &amp; iPadOS
+                                    edition</span></span>
+                        </a>
+                        <a href="pricelisterdesktop.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                    <path d="M2 14h20"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Desktop Workstation Guide</span><span
+                                    class="dropdown-link-desc">pricelisterdesktop.html • Win / macOS /
+                                    Linux</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Trust &amp; Legal</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="security.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Security &amp; Data Safety</span><span
+                                    class="dropdown-link-desc">Workspace isolation, OAuth &amp; account
+                                    deletion</span></span>
+                        </a>
+                        <a href="privacy.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Privacy Policy</span><span
+                                    class="dropdown-link-desc">Zero ad tracking &amp; multi-platform
+                                    privacy</span></span>
+                        </a>
+                        <a href="terms.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Terms &amp; Conditions</span><span
+                                    class="dropdown-link-desc">Customer ownership &amp; license terms</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="subscription.html" class="nav-item-link">Plan</a>
+            </nav>
+
+            <div class="header-cta-group">
+                <a href="subscription.html" class="btn btn-glass btn-hide-mobile">Subscription Plans</a>
+                <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary btn-pill">
+                    <span>Launch pricelister.co</span>
+                    <svg class="transfer-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.4">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation options"
+                    aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <circle cx="5" cy="7" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="7" x2="20" y2="7"></line>
+                        <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="12" x2="20" y2="12"></line>
+                        <circle cx="5" cy="17" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Full Screen Navigation Options">
+        <div class="mobile-drawer-head">
+            <div class="brand-link">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister" width="38" height="38">
+                </div>
+                <div class="brand-text-col"><span class="brand-title">Price Lister</span><span class="brand-sub">Web
+                        Console Manual</span></div>
+            </div>
+            <button type="button" id="mobile-menu-close" class="mobile-menu-btn" style="display:inline-flex;"
+                aria-label="Close navigation options"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+        </div>
+        <div class="mobile-drawer-body">
+            <div class="mobile-nav-group-label">Navigation</div>
+            <a href="index.html" class="mobile-nav-link">Price Lister Application Home</a>
+            <a href="subscription.html" class="mobile-nav-link">Subscription Plans</a>
+            <div class="mobile-nav-group-label">Guide (Separated Manuals)</div>
+            <a href="pricelisterapp.html" class="mobile-nav-link">Android App Manual</a>
+            <a href="pricelisterconsole.html" class="mobile-nav-link active">Web SaaS Console Manual</a>
+            <a href="pricelisterios.html" class="mobile-nav-link">iOS Companion Guide</a>
+            <a href="pricelisterdesktop.html" class="mobile-nav-link">Desktop Workstation Guide</a>
+            <div class="mobile-nav-group-label">Trust &amp; Legal</div>
+            <a href="security.html" class="mobile-nav-link">Security &amp; Data Safety</a>
+            <a href="privacy.html" class="mobile-nav-link">Privacy Policy</a>
+            <a href="terms.html" class="mobile-nav-link">Terms &amp; Conditions</a>
+        </div>
+    </aside>
+
+    <!-- CONSOLE MANUAL HERO -->
+    <section class="doc-hero blueprint-grid">
+        <div class="eco-container">
+            <div class="doc-breadcrumb">
+                <a href="index.html">Application Home</a>
+                <span>/</span>
+                <span>Guide (Separated Manuals)</span>
+                <span>/</span>
+                <span style="color:var(--ink-primary);">Web SaaS Console Manual</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                <div class="brand-mark" style="width:56px; height:56px; border-radius:14px;">
+                    <img src="assets/Web.png" alt="Price Lister Emblem" width="56" height="56">
+                </div>
+                <div>
+                    <h1
+                        style="font-size:clamp(1.75rem, 3.2vw, 2.45rem); font-weight:800; letter-spacing:-0.03em; margin:0;">
+                        Price Lister Web SaaS Console — Complete Command Manual</h1>
+                    <p class="doc-hero-lead">Operational manual for <strong>https://pricelister.co</strong> — enterprise
+                        browser analytics, 300-row bulk grids, WhatsApp storefronts, finance &amp; EMI ledgers, supply
+                        intelligence, automation rules, and team governance.</p>
+                </div>
+            </div>
+            <div class="doc-meta-bar">
+                <span class="status-badge badge-sage">Live SaaS • pricelister.co</span>
+                <span class="mono-tag">8 Command Groups</span>
+                <span class="mono-tag">Installable Desktop Web Window</span>
+            </div>
+            <div class="manual-platform-strip">
+                <a href="pricelisterapp.html" class="btn btn-glass">Switch to Android Manual</a>
+                <a href="pricelisterconsole.html" class="btn btn-primary">Web Console Manual</a>
+                <a href="pricelisterios.html" class="btn btn-glass">Switch to iOS Guide</a>
+                <a href="pricelisterdesktop.html" class="btn btn-glass">Switch to Desktop Guide</a>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content" class="eco-container">
+        <div class="doc-layout">
+            <aside class="doc-sidebar" aria-label="Console Manual Contents">
+                <div class="toc-search-wrap">
+                    <svg class="toc-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="toc-filter-input" class="toc-search-input"
+                        placeholder="Filter Console modules..." aria-label="Filter Console modules">
+                </div>
+                <div class="toc-title">Console Contents</div>
+                <ul class="toc-list">
+                    <li><a href="#workspace-shell" class="toc-link active">1. Workspace Shell &amp; Groups</a></li>
+                    <li><a href="#insights-analytics" class="toc-link">2. Relational &amp; Business Insights</a></li>
+                    <li><a href="#market-inserter" class="toc-link">3. 300-Row Market Inserter</a></li>
+                    <li><a href="#storefront" class="toc-link">4. Storefront &amp; WhatsApp Orders</a></li>
+                    <li><a href="#sales-shipping" class="toc-link">5. Red Invoices &amp; Shipping</a></li>
+                    <li><a href="#finance-emi" class="toc-link">6. Finance &amp; EMI Ledger</a></li>
+                    <li><a href="#suppliers" class="toc-link">7. Supply &amp; Market Intelligence</a></li>
+                    <li><a href="#automation" class="toc-link">8. Automation &amp; Task Monitor</a></li>
+                    <li><a href="#code-studio" class="toc-link">9. Code Studio &amp; Board UI</a></li>
+                    <li><a href="#rbac-plans" class="toc-link">10. 5-Tier Roles &amp; SaaS Plans</a></li>
+                </ul>
+            </aside>
+
+            <article class="doc-article">
+                <section id="workspace-shell" class="doc-section-card">
+                    <h2>1. Browser Workspace Shell &amp; 8 Command Groups</h2>
+                    <p>
+                        Sign into <strong>https://pricelister.co</strong> with Google to enter an isolated high-density
+                        commercial cockpit structured into eight modular command groups:
+                    </p>
+                    <ul>
+                        <li><code>Analyse</code> — Overview, Members Activity, Analytics &amp; Reports, Relational
+                            Insights.</li>
+                        <li><code>Products</code> — Catalog Master, Market Inserter Grid, Categories, Storefront Panel.
+                        </li>
+                        <li><code>Sales</code> — Customer Invoices, Formal B2B Invoices, Shipping &amp; Export, Orders.
+                        </li>
+                        <li><code>Contacts</code> — Customers &amp; Clients, Business Issuers, Regions, Suppliers.</li>
+                        <li><code>Tools</code> — Barcode Studio, Finance Tracker, Profit Margin Calculator.</li>
+                        <li><code>Automation</code>, <code>Supply &amp; Market</code>, and <code>Workspace</code>.</li>
+                    </ul>
+                </section>
+
+                <section id="insights-analytics" class="doc-section-card">
+                    <h2>2. Relational Catalog Insights &amp; Business Analytics</h2>
+                    <ul>
+                        <li><strong>Demand Velocity &amp; Basket Affinity:</strong> Measure SKU turnover rates and
+                            uncover items frequently purchased together on invoices.</li>
+                        <li><strong>Entity &amp; Region Mapping:</strong> Trace cross-links between products, buyers,
+                            supplier tiers, and regional sales performance.</li>
+                        <li><strong>Catalog Health Audit:</strong> Automatically surface unpriced products, missing
+                            barcodes, and incomplete categories.</li>
+                    </ul>
+                </section>
+
+                <section id="market-inserter" class="doc-section-card">
+                    <h2>3. 300-Row Market Inserter Bulk Spreadsheet Grid</h2>
+                    <ul>
+                        <li><strong>Batch Entry Speed:</strong> Create or update up to <strong>300 items at
+                                once</strong>
+                            with keyboard navigation and adjustable cell density.</li>
+                        <li><strong>Duplicate Safeguards:</strong> Flags conflicting product titles or barcode strings
+                            prior to commit.</li>
+                        <li><strong>Catalog Status States:</strong> Manage Published, Pending, Draft, and Restricted
+                            item
+                            visibility cleanly.</li>
+                    </ul>
+                </section>
+
+                <section id="storefront" class="doc-section-card">
+                    <h2>4. Public Storefront &amp; 1-Tap WhatsApp Ordering</h2>
+                    <ul>
+                        <li><strong>Instant Browser Catalog:</strong> Toggle a shareable public catalog URL online or
+                            pause it anytime.</li>
+                        <li><strong>Zero Buyer Sign-Up:</strong> Shoppers browse categories, review pricing, build a
+                            cart, and submit orders via WhatsApp or straight into your Console Orders queue.</li>
+                    </ul>
+                </section>
+
+                <section id="sales-shipping" class="doc-section-card">
+                    <h2>5. Red Signature Invoices &amp; Shipping / Customs Manifests</h2>
+                    <ul>
+                        <li><strong>4 Red Signature Invoice Layouts:</strong> Generate crisp A4 PDFs alongside 80mm/58mm
+                            POS thermal slips.</li>
+                        <li><strong>Global Carrier Dispatch:</strong> Organize domestic and cross-border freight across
+                            major couriers (DHL Express, FedEx, UPS, Postal, Air/Sea Freight, and Local Fleets) with
+                            packing lists and CSV customs manifests.</li>
+                    </ul>
+                </section>
+
+                <section id="finance-emi" class="doc-section-card">
+                    <h2>6. Finance Tracker &amp; 6-Step Customer EMI Ledger</h2>
+                    <div class="table-scroll">
+                        <table class="eco-table">
+                            <thead>
+                                <tr>
+                                    <th>Module</th>
+                                    <th>Operational Scope</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Cashflow Ledger</strong></td>
+                                    <td>Multi-account balances, transfers, income, and expense tracking with role-based
+                                        profit masking.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EMI Modes</strong></td>
+                                    <td>Zero-Interest, Flat Rate, Reducing Balance, and Custom installment terms.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Guided Setup &amp; Aging</strong></td>
+                                    <td>6-step customer agreement generator, counter receipt collection, installment
+                                        allocation, and overdue late-fee tracking.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="suppliers" class="doc-section-card">
+                    <h2>7. Supply &amp; Market Procurement Intelligence</h2>
+                    <ul>
+                        <li><strong>Multi-Vendor Quote Benchmarking:</strong> Track active vs restricted vendors and
+                            compare supplier rates side-by-side against selling prices.</li>
+                        <li><strong>Cost Inflation Ledger:</strong> Log historical supplier price shifts to protect
+                            net retail margins.</li>
+                    </ul>
+                </section>
+
+                <section id="automation" class="doc-section-card">
+                    <h2>8. Automation Rules, Digests &amp; Task Monitor</h2>
+                    <ul>
+                        <li>Configurable automated alerts for low stock, expiring goods, and overdue balances.</li>
+                        <li>Background task monitor for monitoring bulk imports, scheduled digests, and spreadsheet
+                            exports.</li>
+                    </ul>
+                </section>
+
+                <section id="code-studio" class="doc-section-card">
+                    <h2>9. Barcode &amp; QR Code Studio + Interface Customization</h2>
+                    <ul>
+                        <li><strong>Structured SKU Assembler &amp; Symbologies:</strong> Build codes with department
+                            prefixes and render CODE128, CODE39, EAN-13, EAN-8, UPC-A, UPC-E, ITF-14, and QR labels for
+                            thermal rolls or A4 Avery sticker grids.</li>
+                        <li><strong>Personalization:</strong> Switch Light/Dark modes, fonts, layout density, and
+                            sidebar positioning per team user.</li>
+                    </ul>
+                </section>
+
+                <section id="rbac-plans" class="doc-section-card">
+                    <h2>10. 5-Tier Role Governance &amp; Scalable SaaS Tiers</h2>
+                    <div class="table-scroll">
+                        <table class="eco-table">
+                            <thead>
+                                <tr>
+                                    <th>Role</th>
+                                    <th>Scope &amp; Boundaries</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Market Admin</strong></td>
+                                    <td>Global marketplace oversight tier.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Administrator</strong></td>
+                                    <td>Full workspace authority across ownership, billing, currency, members, profits,
+                                        and deletion.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Co-Admin</strong></td>
+                                    <td>Operations manager overlooking workers/visitors without altering owner status.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Worker</strong></td>
+                                    <td>Day-to-day billing and stock operator with wholesale cost/profit concealed.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Visitor</strong></td>
+                                    <td>Read-only observer with zero cost or financial visibility.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p style="margin-top:1rem;">
+                        Workspace plans scale from <strong>Basic ($2.99/mo)</strong> and <strong>Small Business
+                            ($9.99/mo)</strong> up to <strong>Large Business ($39/mo)</strong> and <strong>Market
+                            Plan ($99/mo)</strong> supporting 50+ seats.
+                    </p>
+                </section>
+
+                <nav class="research-pager" aria-label="Manual Navigation">
+                    <a href="pricelisterapp.html" class="pager-card">
+                        <span class="pager-dir">&larr; Previous Manual</span>
+                        <span class="pager-name">Android App Manual</span>
+                    </a>
+                    <a href="pricelisterios.html" class="pager-card pager-card-next">
+                        <span class="pager-dir">Next Platform Guide &rarr;</span>
+                        <span class="pager-name">iOS Companion Guide</span>
+                    </a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="eco-container">
+            <div class="footer-bottom" style="border-top:none; padding-top:0;">
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <img src="assets/Web.png" alt="Price Lister" width="26" height="26"
+                        style="border-radius:6px; background:#fff;">
+                    <span>&copy; <span class="js-current-year">2026</span> Price Lister Ecosystem • Web SaaS
+                        Manual.</span>
+                </div>
+                <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+                    <a href="index.html">Application Home</a>
+                    <a href="pricelisterapp.html">Android Manual</a>
+                    <a href="pricelisterios.html">iOS Guide</a>
+                    <a href="pricelisterdesktop.html">Desktop Guide</a>
+                    <a href="privacy.html">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/omniverse.js"></script>
+</body>
+
+</html>

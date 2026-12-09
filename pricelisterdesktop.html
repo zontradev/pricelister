@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#9E4B0A">
+    <title>Desktop Workstation Guide — Price Lister (Windows, macOS &amp; Linux)</title>
+    <meta name="description"
+        content="Dedicated deployment and usage manual for Price Lister Desktop on Windows, macOS, and Linux: standalone browser window install today, Phase 3 counter installers, thermal receipt printers, USB scanners, and offline continuity.">
+    <link rel="icon" type="image/svg+xml" href="assets/Web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/omniverse.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to Desktop guide</a>
+
+    <div class="site-header-wrap">
+        <header id="site-header" class="site-header" role="banner">
+            <a href="index.html" class="brand-link" aria-label="Price Lister Application Home">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister official emblem" width="38"
+                        height="38"></div>
+                <div class="brand-text-col">
+                    <span class="brand-title">Price Lister</span>
+                    <span class="brand-sub">Desktop Guide</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Application</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="index.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Application Overview</span><span
+                                    class="dropdown-link-desc">Introduction, story, trust &amp; platforms</span></span>
+                        </a>
+                        <a href="index.html#platforms" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Platforms &amp; Downloads</span><span
+                                    class="dropdown-link-desc">Choose your device &amp; start immediately</span></span>
+                        </a>
+                        <a href="subscription.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Subscription Plans</span><span
+                                    class="dropdown-link-desc">Free offline foundation &amp; Cloud tiers</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="platforms.html" class="nav-item-link">Platforms View</a>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger active" aria-expanded="false"
+                        aria-haspopup="true">
+                        <span>Guide</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="pricelisterapp.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Android App Manual</span><span
+                                    class="dropdown-link-desc">pricelisterapp.html • Mobile POS &amp; offline
+                                    sync</span></span>
+                        </a>
+                        <a href="pricelisterconsole.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Web SaaS Console Manual</span><span
+                                    class="dropdown-link-desc">pricelisterconsole.html • Browser enterprise
+                                    suite</span></span>
+                        </a>
+                        <a href="pricelisterios.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">iOS Companion Guide</span><span
+                                    class="dropdown-link-desc">pricelisterios.html • iPhone &amp; iPadOS
+                                    edition</span></span>
+                        </a>
+                        <a href="pricelisterdesktop.html" class="dropdown-link active" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                    <path d="M2 14h20"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Desktop Workstation Guide</span><span
+                                    class="dropdown-link-desc">pricelisterdesktop.html • Win / macOS /
+                                    Linux</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Trust &amp; Legal</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="security.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Security &amp; Data Safety</span><span
+                                    class="dropdown-link-desc">Workspace isolation, OAuth &amp; account
+                                    deletion</span></span>
+                        </a>
+                        <a href="privacy.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Privacy Policy</span><span
+                                    class="dropdown-link-desc">Zero ad tracking &amp; multi-platform
+                                    privacy</span></span>
+                        </a>
+                        <a href="terms.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Terms &amp; Conditions</span><span
+                                    class="dropdown-link-desc">Customer ownership &amp; license terms</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="subscription.html" class="nav-item-link">Plan</a>
+            </nav>
+
+            <div class="header-cta-group">
+                <a href="subscription.html" class="btn btn-glass btn-hide-mobile">Subscription Plans</a>
+                <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary btn-pill">
+                    <span>Open Web Console</span>
+                    <svg class="transfer-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.4">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation options"
+                    aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <circle cx="5" cy="7" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="7" x2="20" y2="7"></line>
+                        <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="12" x2="20" y2="12"></line>
+                        <circle cx="5" cy="17" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Full Screen Navigation Options">
+        <div class="mobile-drawer-head">
+            <div class="brand-link">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister" width="38" height="38">
+                </div>
+                <div class="brand-text-col"><span class="brand-title">Price Lister</span><span class="brand-sub">Desktop
+                        Guide</span></div>
+            </div>
+            <button type="button" id="mobile-menu-close" class="mobile-menu-btn" style="display:inline-flex;"
+                aria-label="Close navigation options"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+        </div>
+        <div class="mobile-drawer-body">
+            <div class="mobile-nav-group-label">Navigation</div>
+            <a href="index.html" class="mobile-nav-link">Price Lister Application Home</a>
+            <a href="subscription.html" class="mobile-nav-link">Subscription Plans</a>
+            <div class="mobile-nav-group-label">Guide (Separated Manuals)</div>
+            <a href="pricelisterapp.html" class="mobile-nav-link">Android App Manual</a>
+            <a href="pricelisterconsole.html" class="mobile-nav-link">Web SaaS Console Manual</a>
+            <a href="pricelisterios.html" class="mobile-nav-link">iOS Companion Guide</a>
+            <a href="pricelisterdesktop.html" class="mobile-nav-link active">Desktop Workstation Guide</a>
+            <div class="mobile-nav-group-label">Trust &amp; Legal</div>
+            <a href="security.html" class="mobile-nav-link">Security &amp; Data Safety</a>
+            <a href="privacy.html" class="mobile-nav-link">Privacy Policy</a>
+            <a href="terms.html" class="mobile-nav-link">Terms &amp; Conditions</a>
+        </div>
+    </aside>
+
+    <!-- DESKTOP GUIDE HERO -->
+    <section class="doc-hero blueprint-grid">
+        <div class="eco-container">
+            <div class="doc-breadcrumb">
+                <a href="index.html">Application Home</a>
+                <span>/</span>
+                <span>Guide (Separated Manuals)</span>
+                <span>/</span>
+                <span style="color:var(--ink-primary);">Desktop Workstation Guide</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+                <div class="brand-mark" style="width:56px; height:56px; border-radius:14px;">
+                    <img src="assets/Web.png" alt="Price Lister Emblem" width="56" height="56">
+                </div>
+                <div>
+                    <h1
+                        style="font-size:clamp(1.75rem, 3.2vw, 2.45rem); font-weight:800; letter-spacing:-0.03em; margin:0;">
+                        Price Lister Desktop Workstation — Deployment &amp; Counter Guide</h1>
+                    <p class="doc-hero-lead">Manual for running Price Lister across Windows, macOS, and Linux retail
+                        counters and warehouses—with installable desktop web windows today and hardware POS
+                        connectivity.</p>
+                </div>
+            </div>
+            <div class="doc-meta-bar">
+                <span class="status-badge badge-amber">Native Installers: Phase 3 Roadmap</span>
+                <span class="status-badge badge-sage">Desktop Web Window: Live Today via pricelister.co</span>
+                <span class="mono-tag">Win / macOS / Linux</span>
+            </div>
+            <div class="manual-platform-strip">
+                <a href="pricelisterapp.html" class="btn btn-glass">Switch to Android Manual</a>
+                <a href="pricelisterconsole.html" class="btn btn-glass">Switch to Console Manual</a>
+                <a href="pricelisterios.html" class="btn btn-glass">Switch to iOS Guide</a>
+                <a href="pricelisterdesktop.html" class="btn btn-primary">Desktop Guide</a>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content" class="eco-container">
+        <div class="doc-layout">
+            <aside class="doc-sidebar" aria-label="Desktop Guide Contents">
+                <div class="toc-search-wrap">
+                    <svg class="toc-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="toc-filter-input" class="toc-search-input"
+                        placeholder="Filter Desktop guide..." aria-label="Filter Desktop guide">
+                </div>
+                <div class="toc-title">Desktop Contents</div>
+                <ul class="toc-list">
+                    <li><a href="#purpose" class="toc-link active">1. Role at Shop Counters</a></li>
+                    <li><a href="#install-today" class="toc-link">2. Install Desktop Web App Today</a></li>
+                    <li><a href="#system-reqs" class="toc-link">3. OS Support &amp; Specs</a></li>
+                    <li><a href="#peripherals" class="toc-link">4. Thermal Printers &amp; Scanners</a></li>
+                    <li><a href="#offline-vault" class="toc-link">5. Offline Counter Continuity</a></li>
+                    <li><a href="#rbac-pos" class="toc-link">6. Multi-Counter Role Safety</a></li>
+                </ul>
+            </aside>
+
+            <article class="doc-article">
+                <section id="purpose" class="doc-section-card">
+                    <h2>1. Purpose of Dedicated Counter Workstations</h2>
+                    <p>
+                        High-volume wholesale warehouses and retail checkouts require dedicated standalone windows,
+                        rapid
+                        hardware scanner support, direct thermal receipt printing, and uninterrupted checkout during
+                        brief
+                        internet drops—connected cleanly to your central business Workspace.
+                    </p>
+                </section>
+
+                <section id="install-today" class="doc-section-card">
+                    <h2>2. Installing the Standalone Desktop Window Today</h2>
+                    <p>Modern desktop browsers let teams pin <strong>https://pricelister.co</strong> directly as a
+                        clean,
+                        standalone application window without browser clutter:</p>
+                    <div class="grid-2">
+                        <div class="callout" style="margin:0;">
+                            <div class="callout-title">Windows &amp; Linux (Edge / Chrome)</div>
+                            <ol style="margin:0.4rem 0 0; padding-left:1.15rem;">
+                                <li>Visit <strong>https://pricelister.co</strong> and sign in via Google.</li>
+                                <li>Select the address-bar <strong>Install App</strong> control.</li>
+                                <li>Pin Price Lister directly to your Windows Taskbar or Linux Dock.</li>
+                            </ol>
+                        </div>
+                        <div class="callout" style="margin:0;">
+                            <div class="callout-title">macOS (Safari / Chrome)</div>
+                            <ol style="margin:0.4rem 0 0; padding-left:1.15rem;">
+                                <li>Open <strong>https://pricelister.co</strong> in Safari or Chrome.</li>
+                                <li>Choose <strong>File &rarr; Add to Dock...</strong> or <strong>Install App</strong>.
+                                </li>
+                                <li>Launch via Spotlight or your macOS Dock anytime.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="system-reqs" class="doc-section-card">
+                    <h2>3. Supported Desktop Operating Systems</h2>
+                    <div class="table-scroll">
+                        <table class="eco-table">
+                            <thead>
+                                <tr>
+                                    <th>OS Family</th>
+                                    <th>Target Release</th>
+                                    <th>Minimum Hardware</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Windows 10 / 11</strong></td>
+                                    <td>Counter Terminal &amp; Fleet Packages</td>
+                                    <td>64-bit Dual-Core CPU, 4 GB RAM, 350 MB free disk</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>macOS 13+</strong></td>
+                                    <td>Apple Silicon &amp; Intel Universal Bundle</td>
+                                    <td>Apple Silicon or Core i5, 4 GB RAM, 400 MB free disk</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Linux Desktop</strong></td>
+                                    <td>Ubuntu 22.04+, Debian &amp; Universal Package</td>
+                                    <td>64-bit Desktop (X11 / Wayland), 4 GB RAM</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="peripherals" class="doc-section-card">
+                    <h2>4. Thermal Printers, A4 Output &amp; Barcode Hardware</h2>
+                    <ul>
+                        <li><strong>80mm &amp; 58mm Thermal Receipt Printers:</strong> Streamlined receipt printing with
+                            auto-cut and cash-drawer trigger compatibility over USB or local LAN.</li>
+                        <li><strong>A4 / Letter Document Output:</strong> High-resolution printing for 4-template Red
+                            Signature invoices, packing manifests, and multi-column sticker label sheets.</li>
+                        <li><strong>USB &amp; Bluetooth Barcode Scanners:</strong> Instant wired/wireless barcode gun
+                            capture for SKU entry, stock counts, and fast counter ring-ups.</li>
+                    </ul>
+                </section>
+
+                <section id="offline-vault" class="doc-section-card">
+                    <h2>5. Offline Counter Continuity &amp; Auto-Merge Sync</h2>
+                    <p>
+                        Designed inside Phase 3 so unstable store internet never interrupts customers at checkout: local
+                        receipts and stock counts queue safely on the terminal and synchronize automatically with
+                        Android
+                        phones and the Web Console once connectivity resumes.
+                    </p>
+                </section>
+
+                <section id="rbac-pos" class="doc-section-card">
+                    <h2>6. Multi-Counter Staff Permission Safety</h2>
+                    <p>
+                        Shared POS terminals enforce the identical Workspace role rules defined by Owners: workers scan
+                        barcodes and print customer slips seamlessly while purchase cost, supplier rates, and business
+                        profit ledgers remain locked away.
+                    </p>
+                </section>
+
+                <nav class="research-pager" aria-label="Manual Navigation">
+                    <a href="pricelisterios.html" class="pager-card">
+                        <span class="pager-dir">&larr; Previous Guide</span>
+                        <span class="pager-name">iOS Companion Guide</span>
+                    </a>
+                    <a href="security.html" class="pager-card pager-card-next">
+                        <span class="pager-dir">Next Document &rarr;</span>
+                        <span class="pager-name">Security &amp; Data Safety</span>
+                    </a>
+                </nav>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="eco-container">
+            <div class="footer-bottom" style="border-top:none; padding-top:0;">
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <img src="assets/Web.png" alt="Price Lister" width="26" height="26"
+                        style="border-radius:6px; background:#fff;">
+                    <span>&copy; <span class="js-current-year">2026</span> Price Lister Ecosystem • Desktop
+                        Guide.</span>
+                </div>
+                <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+                    <a href="index.html">Application Home</a>
+                    <a href="pricelisterapp.html">Android Manual</a>
+                    <a href="pricelisterconsole.html">Console Manual</a>
+                    <a href="pricelisterios.html">iOS Guide</a>
+                    <a href="privacy.html">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/omniverse.js"></script>
+</body>
+
+</html>

@@ -4,17 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Security, Encryption &amp; Privacy Overview</title>
+    <meta name="theme-color" content="#BB3838">
+    <title>Security, Data Safety &amp; Deletion — Price Lister Ecosystem</title>
     <meta name="description"
-        content="Enterprise security and privacy brief for PriceLister: Google OAuth 2.0 protection, TLS 1.3 and AES-256 encryption, multi-tenant workspace isolation, role-based margin safeguards, and clean session hygiene.">
-    <link rel="canonical" href="https://pricelister-one.vercel.app/security.html">
-    <link rel="icon" type="image/png" href="assets/pricelister-logo.png">
+        content="Enterprise security brief covering workspace tenant isolation, staff profit masking, Google OAuth 2.0 sign-in privacy, TLS 1.3 &amp; AES-256 encryption, and Account &amp; Data Deletion.">
+    <link rel="icon" type="image/svg+xml" href="assets/Web.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="css/ecosystem.css">
+    <link rel="stylesheet" href="css/omniverse.css">
 </head>
 
 <body>
@@ -22,12 +22,15 @@
 
     <div class="site-header-wrap">
         <header id="site-header" class="site-header" role="banner">
-            <a href="index.html" class="brand-link" aria-label="PriceLister Ecosystem Home">
-                <div class="brand-mark"><img src="assets/pricelister-logo.png" alt="PriceLister emblem" width="34"
-                        height="34"></div>
-                <div class="brand-text-col"><span class="brand-title">PriceLister</span><span
-                        class="brand-sub">pricelister-one.vercel.app • Ecosystem</span></div>
+            <a href="index.html" class="brand-link" aria-label="Price Lister Application Home">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister official emblem" width="38"
+                        height="38"></div>
+                <div class="brand-text-col">
+                    <span class="brand-title">Price Lister</span>
+                    <span class="brand-sub">Security &amp; Data Safety</span>
+                </div>
             </a>
+
             <nav class="nav-menu" aria-label="Primary Navigation">
                 <div class="nav-dropdown">
                     <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
@@ -42,39 +45,78 @@
                             <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
                                     <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                                    <polyline points="2 17 12 22 22 17"></polyline>
-                                    <polyline points="2 12 12 17 22 12"></polyline>
                                 </svg></span>
                             <span><span class="dropdown-link-title">Application Overview</span><span
-                                    class="dropdown-link-desc">1-Database multi-platform ecosystem hub</span></span>
+                                    class="dropdown-link-desc">Introduction, story, trust &amp; platforms</span></span>
                         </a>
                         <a href="index.html#platforms" class="dropdown-link" role="menuitem">
                             <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
-                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
                                 </svg></span>
-                            <span><span class="dropdown-link-title">Connected Platforms</span><span
-                                    class="dropdown-link-desc">Android, SaaS Console, Desktop &amp; iOS</span></span>
+                            <span><span class="dropdown-link-title">Platforms &amp; Downloads</span><span
+                                    class="dropdown-link-desc">Choose your device &amp; start immediately</span></span>
                         </a>
-                        <a href="index.html#playstore" class="dropdown-link" role="menuitem">
+                        <a href="subscription.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Subscription Plans</span><span
+                                    class="dropdown-link-desc">Free offline foundation &amp; Cloud tiers</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="platforms.html" class="nav-item-link">Platforms View</a>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Guide</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="pricelisterapp.html" class="dropdown-link" role="menuitem">
                             <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
                                     <rect x="5" y="2" width="14" height="20" rx="2"></rect>
-                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
                                 </svg></span>
-                            <span><span class="dropdown-link-title">Play Store &amp; Android</span><span
-                                    class="dropdown-link-desc">Mobile edition branding &amp; verification</span></span>
+                            <span><span class="dropdown-link-title">Android App Manual</span><span
+                                    class="dropdown-link-desc">pricelisterapp.html • Mobile POS &amp; offline
+                                    sync</span></span>
                         </a>
-                        <a href="index.html#download" class="dropdown-link" role="menuitem">
+                        <a href="pricelisterconsole.html" class="dropdown-link" role="menuitem">
                             <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
                                 </svg></span>
-                            <span><span class="dropdown-link-title">Desktop Download Center</span><span
-                                    class="dropdown-link-desc">Windows, macOS &amp; Linux release channels</span></span>
+                            <span><span class="dropdown-link-title">Web SaaS Console Manual</span><span
+                                    class="dropdown-link-desc">pricelisterconsole.html • Browser enterprise
+                                    suite</span></span>
+                        </a>
+                        <a href="pricelisterios.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">iOS Companion Guide</span><span
+                                    class="dropdown-link-desc">pricelisterios.html • iPhone &amp; iPadOS
+                                    edition</span></span>
+                        </a>
+                        <a href="pricelisterdesktop.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                    <path d="M2 14h20"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Desktop Workstation Guide</span><span
+                                    class="dropdown-link-desc">pricelisterdesktop.html • Win / macOS /
+                                    Linux</span></span>
                         </a>
                     </div>
                 </div>
@@ -82,58 +124,6 @@
                 <div class="nav-dropdown">
                     <button type="button" class="nav-dropdown-trigger active" aria-expanded="false"
                         aria-haspopup="true">
-                        <span>Documentation</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.4">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-panel" role="menu">
-                        <a href="guide.html" class="dropdown-link" role="menuitem">
-                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2">
-                                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
-                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                                </svg></span>
-                            <span><span class="dropdown-link-title">Android App Guide</span><span
-                                    class="dropdown-link-desc">Mobile catalog, barcode scanner, billing &amp; offline
-                                    sync</span></span>
-                        </a>
-                        <a href="consoleguide.html" class="dropdown-link" role="menuitem">
-                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2">
-                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                                </svg></span>
-                            <span><span class="dropdown-link-title">Web SaaS Console Guide</span><span
-                                    class="dropdown-link-desc">pricelister.co • Analytics, EMI, Automation &amp;
-                                    Storefront</span></span>
-                        </a>
-                        <a href="desktopguide.html" class="dropdown-link" role="menuitem">
-                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2">
-                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
-                                    <path d="M2 14h20"></path>
-                                </svg></span>
-                            <span><span class="dropdown-link-title">Desktop Workstation Guide</span><span
-                                    class="dropdown-link-desc">Win / macOS / Linux • Thermal printing &amp; counter
-                                    POS</span></span>
-                        </a>
-                        <a href="security.html" class="dropdown-link active" role="menuitem">
-                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                </svg></span>
-                            <span><span class="dropdown-link-title">Security &amp; Privacy Brief</span><span
-                                    class="dropdown-link-desc">OAuth 2.0, Encryption, Workspace Isolation &amp;
-                                    Roles</span></span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
                         <span>Trust &amp; Legal</span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.4">
@@ -141,41 +131,50 @@
                         </svg>
                     </button>
                     <div class="nav-dropdown-panel" role="menu">
+                        <a href="security.html" class="dropdown-link active" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Security &amp; Data Safety</span><span
+                                    class="dropdown-link-desc">Workspace isolation, OAuth &amp; account
+                                    deletion</span></span>
+                        </a>
                         <a href="privacy.html" class="dropdown-link" role="menuitem">
                             <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
                                     <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                                 </svg></span>
                             <span><span class="dropdown-link-title">Privacy Policy</span><span
-                                    class="dropdown-link-desc">Play Store Data Safety &amp; Google Account
-                                    Privacy</span></span>
+                                    class="dropdown-link-desc">Zero ad tracking &amp; multi-platform
+                                    privacy</span></span>
                         </a>
                         <a href="terms.html" class="dropdown-link" role="menuitem">
                             <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                                     stroke="currentColor" stroke-width="2">
                                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                    <polyline points="14 2 14 8 20 8"></polyline>
                                 </svg></span>
                             <span><span class="dropdown-link-title">Terms &amp; Conditions</span><span
-                                    class="dropdown-link-desc">Workspace Governance, Ownership &amp; Service
-                                    Terms</span></span>
+                                    class="dropdown-link-desc">Customer ownership &amp; license terms</span></span>
                         </a>
                     </div>
                 </div>
+
+                <a href="subscription.html" class="nav-item-link">Plan</a>
             </nav>
 
             <div class="header-cta-group">
+                <a href="subscription.html" class="btn btn-glass btn-hide-mobile">Subscription Plans</a>
                 <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
                     class="btn btn-primary btn-pill">
                     <span>Open Web Console</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.4">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
+                    <svg class="transfer-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.4">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
                     </svg>
                 </a>
-                <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation menu"
+                <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation options"
                     aria-expanded="false">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                         stroke-linecap="round">
@@ -196,62 +195,57 @@
         aria-label="Full Screen Navigation Options">
         <div class="mobile-drawer-head">
             <div class="brand-link">
-                <div class="brand-mark"><img src="assets/pricelister-logo.png" alt="PriceLister" width="34" height="34">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister" width="38" height="38">
                 </div>
-                <div class="brand-text-col"><span class="brand-title">PriceLister</span><span class="brand-sub">Security
-                        &amp; Trust</span></div>
+                <div class="brand-text-col"><span class="brand-title">Price Lister</span><span
+                        class="brand-sub">Security &amp; Data Safety</span></div>
             </div>
             <button type="button" id="mobile-menu-close" class="mobile-menu-btn" style="display:inline-flex;"
-                aria-label="Close navigation menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                aria-label="Close navigation options"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2.4">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg></button>
         </div>
         <div class="mobile-drawer-body">
-            <div class="mobile-nav-group-label">Platform Guides</div>
-            <a href="index.html" class="mobile-nav-link">Ecosystem Home <span>&rarr;</span></a>
-            <a href="guide.html" class="mobile-nav-link">Android App Guide <span>&rarr;</span></a>
-            <a href="consoleguide.html" class="mobile-nav-link">Web SaaS Console Guide <span>&rarr;</span></a>
-            <a href="desktopguide.html" class="mobile-nav-link">Desktop Application Guide <span>&rarr;</span></a>
-            <a href="security.html" class="mobile-nav-link active">Security &amp; Privacy Brief <span>&rarr;</span></a>
-            <div class="mobile-nav-group-label">Compliance</div>
-            <a href="privacy.html" class="mobile-nav-link">Privacy Policy <span>&rarr;</span></a>
-            <a href="terms.html" class="mobile-nav-link">Terms &amp; Conditions <span>&rarr;</span></a>
-            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
-                <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
-                    style="width:100%;">Launch Console (pricelister.co)</a>
-            </div>
+            <div class="mobile-nav-group-label">Navigation</div>
+            <a href="index.html" class="mobile-nav-link">Price Lister Application Home</a>
+            <a href="subscription.html" class="mobile-nav-link">Subscription Plans</a>
+            <div class="mobile-nav-group-label">Guide (Separated Manuals)</div>
+            <a href="pricelisterapp.html" class="mobile-nav-link">Android App Manual</a>
+            <a href="pricelisterconsole.html" class="mobile-nav-link">Web SaaS Console Manual</a>
+            <a href="pricelisterios.html" class="mobile-nav-link">iOS Companion Guide</a>
+            <a href="pricelisterdesktop.html" class="mobile-nav-link">Desktop Workstation Guide</a>
+            <div class="mobile-nav-group-label">Trust &amp; Legal</div>
+            <a href="security.html" class="mobile-nav-link active">Security &amp; Data Safety</a>
+            <a href="privacy.html" class="mobile-nav-link">Privacy Policy</a>
+            <a href="terms.html" class="mobile-nav-link">Terms &amp; Conditions</a>
         </div>
     </aside>
 
     <section class="doc-hero blueprint-grid">
         <div class="eco-container">
             <div class="doc-breadcrumb">
-                <a href="index.html">Ecosystem Home</a>
+                <a href="index.html">Application Home</a>
                 <span>/</span>
-                <span>Trust &amp; Governance</span>
+                <span>Trust &amp; Legal</span>
                 <span>/</span>
-                <span style="color:var(--ink-primary);">Security &amp; Privacy Brief</span>
+                <span style="color:var(--ink-primary);">Security &amp; Data Safety</span>
             </div>
             <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.45rem); font-weight:800; letter-spacing:-0.03em; margin:0;">
-                Security, Encryption &amp; Workspace Privacy Brief</h1>
-            <p class="doc-hero-lead">
-                How PriceLister safeguards user identities, business catalogs, purchase costs, and multi-device
-                synchronization across <code>pricelister-one.vercel.app</code>, <code>pricelister.co</code>, Android, Desktop, and
-                future iOS clients.
-            </p>
+                Price Lister Security Architecture &amp; Account Deletion</h1>
+            <p class="doc-hero-lead">How workspace data stays isolated, how Google Sign-In OAuth 2.0 operates, and how
+                merchants clear device storage or permanently remove cloud accounts.</p>
             <div class="doc-meta-bar">
-                <span class="status-badge badge-sage">TLS 1.3 + AES-256</span>
-                <span class="mono-tag">Google OAuth 2.0</span>
-                <span class="mono-tag">Workspace Isolation</span>
+                <span class="status-badge badge-sage">TLS 1.3 &amp; AES-256 Encrypted</span>
+                <span class="mono-tag">Google OAuth 2.0 • Zero Passwords</span>
             </div>
         </div>
     </section>
 
     <main id="main-content" class="eco-container">
         <div class="doc-layout">
-            <aside class="doc-sidebar" aria-label="Security Brief Table of Contents">
+            <aside class="doc-sidebar" aria-label="Security Sections">
                 <div class="toc-search-wrap">
                     <svg class="toc-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.2">
@@ -261,137 +255,67 @@
                     <input type="search" id="toc-filter-input" class="toc-search-input"
                         placeholder="Filter security topics..." aria-label="Filter security topics">
                 </div>
-                <div class="toc-title">Trust Pillars</div>
+                <div class="toc-title">Security Index</div>
                 <ul class="toc-list">
-                    <li><a href="#identity" class="toc-link active">1. Google Account Authentication</a></li>
-                    <li><a href="#encryption" class="toc-link">2. Transport &amp; Storage Encryption</a></li>
-                    <li><a href="#isolation" class="toc-link">3. Multi-Tenant Workspace Isolation</a></li>
-                    <li><a href="#rbac" class="toc-link">4. Role Security &amp; Cost Masking</a></li>
-                    <li><a href="#device-hygiene" class="toc-link">5. Offline Continuity &amp; Session Hygiene</a></li>
-                    <li><a href="#disclosure" class="toc-link">6. Responsible Security Reporting</a></li>
+                    <li><a href="#isolation" class="toc-link active">1. Workspace Tenant Isolation</a></li>
+                    <li><a href="#google-auth" class="toc-link">2. Google OAuth 2.0 Privacy</a></li>
+                    <li><a href="#encryption" class="toc-link">3. Encryption &amp; Session Cache</a></li>
+                    <li><a href="#data-deletion" class="toc-link">4. Account &amp; Data Deletion</a></li>
                 </ul>
             </aside>
 
             <article class="doc-article">
-                <section id="identity" class="doc-section-card">
-                    <h2>1. Google Account Authentication &amp; Identity Privacy</h2>
+                <section id="isolation" class="doc-section-card">
+                    <h2>1. Multi-Tenant Workspace Isolation &amp; Role Locks</h2>
                     <p>
-                        User identity across the PriceLister ecosystem is protected by industry-standard <strong>Google
-                            OAuth 2.0</strong> authentication.
+                        Every commercial Workspace enforces strict tenant isolation so catalogs, wholesale purchase
+                        costs, supplier rates, and client invoices remain accessible only to authorized team accounts.
+                        Owners can conceal sensitive margins from Worker roles and limit Add/Edit/Delete actions
+                        globally across mobile and browser surfaces.
                     </p>
+                </section>
+
+                <section id="google-auth" class="doc-section-card">
+                    <h2>2. Google Sign-In &amp; Offline Freedom</h2>
                     <ul>
-                        <li><strong>Zero Password Storage for Google Sign-In:</strong> Authentication happens directly
-                            through Google's verified sign-in flow. PriceLister never receives, transmits, or stores
-                            your Google password.</li>
-                        <li><strong>Owner-Scoped Account Profiles:</strong> Personal account details (display name,
-                            verified email, profile avatar, and linked workspace history) are accessible only to the
-                            authenticated account holder.</li>
-                        <li><strong>Offline Choice on Mobile:</strong> On Android, users may operate entirely offline
-                            without signing into a Google Account until they opt into cloud sync or team collaboration.
-                        </li>
+                        <li><strong>Zero Password Collection:</strong> Price Lister relies strictly on official Google
+                            OAuth 2.0 authentication and never receives or stores Google passwords.</li>
+                        <li><strong>Opt-In Sync vs Offline Mode:</strong> Android users can run core inventory and
+                            invoicing 100% offline with zero sign-in required.</li>
                     </ul>
                 </section>
 
                 <section id="encryption" class="doc-section-card">
-                    <h2>2. Transport &amp; Storage Encryption</h2>
-                    <div class="table-scroll">
-                        <table class="eco-table">
-                            <thead>
-                                <tr>
-                                    <th>Protection Layer</th>
-                                    <th>Standard</th>
-                                    <th>Scope</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>In-Transit Traffic</strong></td>
-                                    <td>HTTPS / TLS 1.3</td>
-                                    <td>All synchronization between Android, Desktop, and <code>pricelister.co</code>.
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Cloud Database Records</strong></td>
-                                    <td>AES-256 Encryption at Rest</td>
-                                    <td>Catalog items, categories, invoices, client records, and workspace settings.
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Uploaded Media Assets</strong></td>
-                                    <td>Encrypted Object Storage</td>
-                                    <td>Product thumbnails, business logos, and branding graphics scoped to your
-                                        workspace.</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Local Mobile Data</strong></td>
-                                    <td>App-Private Sandbox</td>
-                                    <td>Offline device records isolated from other installed apps on your phone.</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <h2>3. Encryption &amp; Shared Counter Cache Purge</h2>
+                    <p>
+                        All cloud synchronization runs over encrypted <strong>TLS 1.3</strong> channels and rests on
+                        <strong>AES-256</strong> managed storage encryption. Signing out or switching Workspaces clears
+                        temporary device session caches immediately to protect counter terminals.
+                    </p>
+                </section>
+
+                <section id="data-deletion" class="doc-section-card">
+                    <h2>4. Account &amp; Data Deletion Procedure</h2>
+                    <div class="grid-2">
+                        <div class="callout" style="margin:0;">
+                            <div class="callout-title">In-App &amp; Device Controls</div>
+                            Delete items directly, remove a Workspace inside Workspace Management as its Owner, or clear
+                            local offline data via Android system app storage settings.
+                        </div>
+                        <div class="callout callout-crimson" style="margin:0;">
+                            <div class="callout-title">Full Cloud Deletion Request</div>
+                            Send a deletion request from your signed-in Google email to
+                            <a href="mailto:privacy@pricelister.com?subject=Delete%20My%20Price%20Lister%20Account"
+                                style="font-weight:800; text-decoration:underline;">privacy@pricelister.com</a> or
+                            <a href="mailto:anikusersamsung@gmail.com?subject=Delete%20My%20Price%20Lister%20Account"
+                                style="font-weight:800; text-decoration:underline;">anikusersamsung@gmail.com</a>.
+                            Verified requests complete within 30 calendar days.
+                        </div>
                     </div>
                 </section>
 
-                <section id="isolation" class="doc-section-card">
-                    <h2>3. Strict Workspace Isolation Across Businesses</h2>
-                    <p>
-                        Every business workspace operates inside its own logically isolated partition. Catalogs, pricing
-                        tiers, supplier quotes, customer contacts, and financial ledgers for one business are strictly
-                        separated from every other business on the platform, preventing cross-company data exposure.
-                    </p>
-                </section>
-
-                <section id="rbac" class="doc-section-card">
-                    <h2>4. Granular Role Security &amp; Profit Protection</h2>
-                    <p>
-                        Commercial operators need floor staff and sales representatives to check stock and generate
-                        invoices without exposing sensitive wholesale acquisition costs or profit margins.
-                    </p>
-                    <ul>
-                        <li><strong>5-Tier Authority Structure:</strong> Market Admin (future tier), Administrator
-                            (Workspace Owner), Co-Admin (Supervisor), Worker (Counter/Inventory Operator), and Visitor
-                            (Read-Only Auditor).</li>
-                        <li><strong>Cost &amp; Profit Masking:</strong> Workspace Administrators can conceal purchase
-                            cost prices, profit analytics, and treasury modules from staff across both Android and the
-                            Web SaaS Console.</li>
-                        <li><strong>Edit, Delete &amp; Schedule Safeguards:</strong> Restrict record creation, editing,
-                            or deletion per staff member, or temporarily suspend an account during custom time windows
-                            without losing historical invoice attribution.</li>
-                    </ul>
-                </section>
-
-                <section id="device-hygiene" class="doc-section-card">
-                    <h2>5. Clean Session Hygiene &amp; Zero Ad Trackers</h2>
-                    <p>
-                        PriceLister contains <strong>zero third-party advertising networks</strong> and never tracks
-                        users across unrelated apps or websites.
-                    </p>
-                    <ul>
-                        <li><strong>Instant Sign-Out Cleanup:</strong> Signing out or switching workspaces immediately
-                            clears active session memory and cached workspace views from your device.</li>
-                        <li><strong>User-Initiated Exports Only:</strong> Exported Excel workbooks and PDF invoices are
-                            generated only when you explicitly request them.</li>
-                    </ul>
-                </section>
-
-                <section id="disclosure" class="doc-section-card">
-                    <h2>6. Responsible Security Reporting</h2>
-                    <p>
-                        We welcome coordinated security reports from researchers, enterprise auditors, and users. Please
-                        contact our security desk privately before public disclosure:
-                    </p>
-                    <div class="callout callout-sage">
-                        <div class="callout-title">Security Desk Contacts</div>
-                        Email: <a href="mailto:security@pricelister.com"
-                            style="font-weight:700; text-decoration:underline;">security@pricelister.com</a> or <a
-                            href="mailto:anikusersamsung@gmail.com"
-                            style="font-weight:700; text-decoration:underline;">anikusersamsung@gmail.com</a> (Subject:
-                        <code>[PriceLister Security]</code>).
-                    </div>
-                </section>
-
-                <nav class="research-pager" aria-label="Document Pagination">
-                    <a href="desktopguide.html" class="pager-card">
+                <nav class="research-pager" aria-label="Document Navigation">
+                    <a href="pricelisterdesktop.html" class="pager-card">
                         <span class="pager-dir">&larr; Previous Guide</span>
                         <span class="pager-name">Desktop Workstation Guide</span>
                     </a>
@@ -407,19 +331,22 @@
     <footer class="site-footer" role="contentinfo">
         <div class="eco-container">
             <div class="footer-bottom" style="border-top:none; padding-top:0;">
-                <div>&copy; <span class="js-current-year">2026</span> PriceLister Ecosystem
-                    (<code>pricelister-one.vercel.app</code>).</div>
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <img src="assets/Web.png" alt="Price Lister" width="26" height="26"
+                        style="border-radius:6px; background:#fff;">
+                    <span>&copy; <span class="js-current-year">2026</span> Price Lister Ecosystem • Security
+                        Brief.</span>
+                </div>
                 <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+                    <a href="index.html">Application Home</a>
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="terms.html">Terms &amp; Conditions</a>
-                    <a href="guide.html">Android Guide</a>
-                    <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer">pricelister.co</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <script src="js/ecosystem.js"></script>
+    <script src="js/omniverse.js"></script>
 </body>
 
 </html>

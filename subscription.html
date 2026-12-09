@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#BB3838">
+    <title>Subscription Plans &amp; Full Quota Comparison — Price Lister Ecosystem</title>
+    <meta name="description"
+        content="Simple, transparent pricing across Price Lister: Free Android Offline Foundation ($0) plus Basic ($2.99/mo), Small Business ($9.99/mo), Large Business ($39/mo), and Market Plan ($99/mo).">
+    <link rel="icon" type="image/svg+xml" href="assets/Web.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/omniverse.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to subscription plans</a>
+
+    <!-- FIXED ZERO-JUMP HEADER -->
+    <div class="site-header-wrap">
+        <header id="site-header" class="site-header" role="banner">
+            <a href="index.html" class="brand-link" aria-label="Price Lister Root Home">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister official emblem" width="38"
+                        height="38"></div>
+                <div class="brand-text-col">
+                    <span class="brand-title">Price Lister</span>
+                    <span class="brand-sub">Subscription Plans</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Application</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="index.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Root Home Overview</span><span
+                                    class="dropdown-link-desc">Introduction, story, trust &amp; platforms</span></span>
+                        </a>
+                        <a href="index.html#platforms" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Platforms &amp; Downloads</span><span
+                                    class="dropdown-link-desc">Choose your device &amp; start immediately</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="platforms.html" class="nav-item-link">Platforms View</a>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Guide</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="pricelisterapp.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Android App Manual</span><span
+                                    class="dropdown-link-desc">pricelisterapp.html • Mobile POS &amp; offline
+                                    sync</span></span>
+                        </a>
+                        <a href="pricelisterconsole.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Web SaaS Console Manual</span><span
+                                    class="dropdown-link-desc">pricelisterconsole.html • Browser enterprise
+                                    suite</span></span>
+                        </a>
+                        <a href="pricelisterios.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">iOS Companion Guide</span><span
+                                    class="dropdown-link-desc">pricelisterios.html • iPhone &amp; iPadOS
+                                    edition</span></span>
+                        </a>
+                        <a href="pricelisterdesktop.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                    <path d="M2 14h20"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Desktop Workstation Guide</span><span
+                                    class="dropdown-link-desc">pricelisterdesktop.html • Win / macOS /
+                                    Linux</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Trust &amp; Legal</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="security.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Security &amp; Data Safety</span><span
+                                    class="dropdown-link-desc">Workspace isolation, OAuth &amp; account
+                                    deletion</span></span>
+                        </a>
+                        <a href="privacy.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Privacy Policy</span><span
+                                    class="dropdown-link-desc">Zero ad tracking &amp; multi-platform
+                                    privacy</span></span>
+                        </a>
+                        <a href="terms.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Terms &amp; Conditions</span><span
+                                    class="dropdown-link-desc">Customer ownership &amp; license terms</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="subscription.html" class="nav-item-link active">Plan</a>
+            </nav>
+
+            <div class="header-cta-group">
+                <a href="#matrix" class="btn btn-glass btn-hide-mobile">Compare Plans</a>
+                <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary btn-pill">
+                    <span>Open Web Console</span>
+                    <svg class="transfer-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.4">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+                <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation options"
+                    aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <circle cx="5" cy="7" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="7" x2="20" y2="7"></line>
+                        <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="12" x2="20" y2="12"></line>
+                        <circle cx="5" cy="17" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <!-- MOBILE DIALOG -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Full Screen Navigation Options">
+        <div class="mobile-drawer-head">
+            <div class="brand-link">
+                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister" width="38" height="38">
+                </div>
+                <div class="brand-text-col"><span class="brand-title">Price Lister</span><span
+                        class="brand-sub">Subscription Plans</span></div>
+            </div>
+            <button type="button" id="mobile-menu-close" class="mobile-menu-btn" style="display:inline-flex;"
+                aria-label="Close navigation options"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg></button>
+        </div>
+        <div class="mobile-drawer-body">
+            <div class="mobile-nav-group-label">Navigation &amp; Plan</div>
+            <a href="index.html" class="mobile-nav-link">Price Lister Root Home</a>
+            <a href="platforms.html" class="mobile-nav-link">Platforms View</a>
+            <a href="subscription.html" class="mobile-nav-link active">Plan (Subscription Tiers)</a>
+            <div class="mobile-nav-group-label">Guide (Separated Manuals)</div>
+            <a href="pricelisterapp.html" class="mobile-nav-link">Android App Manual</a>
+            <a href="pricelisterconsole.html" class="mobile-nav-link">Web SaaS Console Manual</a>
+            <a href="pricelisterios.html" class="mobile-nav-link">iOS Companion Guide</a>
+            <a href="pricelisterdesktop.html" class="mobile-nav-link">Desktop Workstation Guide</a>
+            <div class="mobile-nav-group-label">Trust &amp; Legal</div>
+            <a href="security.html" class="mobile-nav-link">Security &amp; Data Safety</a>
+            <a href="privacy.html" class="mobile-nav-link">Privacy Policy</a>
+            <a href="terms.html" class="mobile-nav-link">Terms &amp; Conditions</a>
+        </div>
+    </aside>
+
+    <!-- PLAN HERO -->
+    <section class="doc-hero blueprint-grid">
+        <div class="eco-container">
+            <div class="doc-breadcrumb">
+                <a href="index.html">Root Home</a>
+                <span>/</span>
+                <span>Commercial Pricing</span>
+                <span>/</span>
+                <span style="color:var(--ink-primary);">Subscription Plans</span>
+            </div>
+            <h1 style="font-size:clamp(1.75rem, 3.2vw, 2.55rem); font-weight:800; letter-spacing:-0.03em; margin:0;">
+                Simple, Transparent Pricing for Every Business Size.</h1>
+            <p class="doc-hero-lead">
+                Start completely free offline on Android, or scale into real-time Google-authenticated Cloud Workspaces
+                unified across Android and <code>pricelister.co</code>. Upgrade or change anytime.
+            </p>
+            <div class="doc-meta-bar">
+                <span class="status-badge badge-sage">Free Offline Foundation Included</span>
+                <span class="mono-tag">100% Isolated Workspace</span>
+                <span class="mono-tag">Full Data Export (.xlsx &amp; .pdf)</span>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content">
+        <!-- OFFLINE FREE FOUNDATION -->
+        <section class="eco-section" style="padding-bottom:1.5rem;">
+            <div class="eco-container">
+                <div class="glass-panel card-pad-lg grid-2" style="align-items:center;">
+                    <div>
+                        <span class="status-badge badge-sage">Android Offline Mode • $0 Forever</span>
+                        <h2 style="font-size:clamp(1.4rem, 2.4vw, 1.9rem); font-weight:800; margin:0.65rem 0 0.5rem;">
+                            Offline Foundation — Solo Merchants</h2>
+                        <p style="color:var(--ink-secondary); margin:0 0 1rem; font-size:0.95rem;">
+                            Run Price Lister locally on any Android phone or tablet without signing in or paying
+                            monthly fees. Manage local catalogs, scan barcodes, print receipts, and export spreadsheets
+                            locally forever.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                            <a href="pricelisterapp.html" class="btn btn-primary">Explore Offline Manual &rarr;</a>
+                            <a href="#matrix" class="btn btn-glass">View Detailed Plan Comparison</a>
+                        </div>
+                    </div>
+                    <div class="callout callout-sage" style="margin:0;">
+                        <div class="callout-title">Included at $0 Forever</div>
+                        <ul class="spec-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Local catalog with 4 price tiers, variations &amp; alternative
+                                    items</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>On-device camera barcode &amp; QR scanner (EAN, UPC, Code 128)</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Customer POS &amp; B2B invoices, PDF Z-Reports &amp; <code>.xlsx</code>
+                                    backups</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLOUD WORKSPACE TIERS (EXACT QUOTAS ALIGNED WITH PRICELISTER_WEB_CONSOLE) -->
+        <section class="eco-section" style="padding-top:1.5rem;">
+            <div class="eco-container">
+                <div class="section-header-block">
+                    <span class="eyebrow-pill">Unified Cloud Workspace Tiers</span>
+                    <h2 class="section-title">Choose the Plan Matching Your Business Size.</h2>
+                    <p class="section-lead">
+                        Every Cloud plan includes Google OAuth 2.0 Single Sign-On, real-time Cloud synchronization, a
+                        100% isolated workspace environment, and full <code>.xlsx</code> &amp; <code>.pdf</code> export.
+                    </p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- 1. Basic -->
+                    <article class="pricing-card">
+                        <span class="status-badge badge-neutral">Starter Cloud</span>
+                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Basic</h3>
+                        <div class="pricing-price">$2.99 <span class="pricing-period">/month</span></div>
+                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
+                            For solo founders, freelancers &amp; starter shops
+                        </p>
+                        <ul class="spec-list" style="margin-bottom:1.5rem;">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>1 Member</strong> account</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>50 Products</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>50 Invoices</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>50 Barcodes</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>500 MB</strong> Cloud Storage</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Full Data Export (.xlsx, .pdf)</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Real-time Cloud Sync</span></li>
+                        </ul>
+                        <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer" class="btn btn-glass"
+                            style="margin-top:auto; width:100%;">Get Started &rarr;</a>
+                    </article>
+
+                    <!-- 2. Small Business -->
+                    <article class="pricing-card">
+                        <span class="status-badge badge-sage">Single Stores &amp; Teams</span>
+                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Small Business</h3>
+                        <div class="pricing-price">$9.99 <span class="pricing-period">/month</span></div>
+                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
+                            Perfect for single stores and boutique shops
+                        </p>
+                        <ul class="spec-list" style="margin-bottom:1.5rem;">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>5 Members</strong> included</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>200 Products</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>200 Invoices</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>500 Barcodes</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>10 GB</strong> Cloud Storage</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Price Lister Pro Access (Full)</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Role-Based Permissions &amp; Storefront</span></li>
+                        </ul>
+                        <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary" style="margin-top:auto; width:100%;">Get Started &rarr;</a>
+                    </article>
+
+                    <!-- 3. Large Business (Recommended) -->
+                    <article class="pricing-card pricing-card-featured">
+                        <span class="status-badge badge-crimson">Recommended</span>
+                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Large Business</h3>
+                        <div class="pricing-price">$39 <span class="pricing-period">/month</span></div>
+                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
+                            For growing teams, distributors &amp; multi-location stores
+                        </p>
+                        <ul class="spec-list" style="margin-bottom:1.5rem;">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>20 Members</strong> included</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>1,000 Products</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>1,000 Invoices</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>10,000 Barcodes</strong> /month</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>50 GB</strong> High-Speed Storage</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Customer Web Portal &amp; WhatsApp</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Dedicated PDF Invoice Designer + Priority 24/7</span></li>
+                        </ul>
+                        <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary" style="margin-top:auto; width:100%;">Get Large &rarr;</a>
+                    </article>
+
+                    <!-- 4. Market Plan -->
+                    <article class="pricing-card">
+                        <span class="status-badge badge-amber">Enterprise Scale</span>
+                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Market Plan</h3>
+                        <div class="pricing-price">$99 <span class="pricing-period">/month</span></div>
+                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
+                            For large wholesale markets &amp; corporate distributors
+                        </p>
+                        <ul class="spec-list" style="margin-bottom:1.5rem;">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>Up to 50+ Members</strong> (Scalable)</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>Unlimited Products</strong> (10k base/m)</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>Unlimited Invoices</strong> (10k base/m)</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>Unlimited Barcodes</strong></span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span><strong>Scalable Storage</strong> (100 GB base/m)</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Price Lister Pro + Market</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Custom Domain, SLA &amp; Success Manager</span></li>
+                        </ul>
+                        <a href="mailto:support@pricelister.com?subject=Market%20Plan%20Inquiry" class="btn btn-primary"
+                            style="margin-top:auto; width:100%;">Contact Sales &rarr;</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAILED SIDE-BY-SIDE PLAN COMPARISON -->
+        <section id="matrix" class="eco-section eco-section-surface">
+            <div class="eco-container">
+                <div class="section-header-block reveal">
+                    <span class="eyebrow-pill">Plan Breakdown</span>
+                    <h2 class="section-title">Detailed Side-by-Side Plan Comparison.</h2>
+                    <p class="section-lead">
+                        Comprehensive comparison across Offline Free ($0) and all four Price Lister Cloud plans.
+                    </p>
+                </div>
+
+                <div class="table-scroll reveal">
+                    <table class="eco-table">
+                        <thead>
+                            <tr>
+                                <th>Feature / Metric</th>
+                                <th>Offline ($0)</th>
+                                <th>Basic ($2.99/mo)</th>
+                                <th>Small Business ($9.99/mo)</th>
+                                <th>Large Business ($39/mo)</th>
+                                <th>Market Plan ($99/mo)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Workspace Members</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Total team seats &amp;
+                                        collaborators</span></td>
+                                <td>1 Device</td>
+                                <td><strong>1</strong></td>
+                                <td><strong>5</strong></td>
+                                <td><strong>20</strong></td>
+                                <td><strong>Up to 50+</strong><br><span
+                                        style="font-size:0.76rem; color:var(--ink-muted);">Scalable when
+                                        required</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Products / Month</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Active listings &amp;
+                                        variations</span></td>
+                                <td>Local Device</td>
+                                <td><strong>50</strong> /month</td>
+                                <td><strong>200</strong> /month</td>
+                                <td><strong>1,000</strong> /month</td>
+                                <td><strong>Unlimited</strong> (10k base/m)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Invoices / Month</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Customer &amp; B2B sales
+                                        bills</span></td>
+                                <td>Local Device</td>
+                                <td><strong>50</strong> /month</td>
+                                <td><strong>200</strong> /month</td>
+                                <td><strong>1,000</strong> /month</td>
+                                <td><strong>Unlimited</strong> (10k base/m)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Barcode &amp; QR Generation</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Code-128, EAN-13 &amp; QR
+                                        labels</span></td>
+                                <td>On-Device</td>
+                                <td><strong>50</strong> /month</td>
+                                <td><strong>500</strong> /month</td>
+                                <td><strong>10,000</strong> /month</td>
+                                <td><strong>Unlimited</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloud Storage</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Product images, PDFs &amp;
+                                        database</span></td>
+                                <td>Device Storage</td>
+                                <td><strong>500 MB</strong></td>
+                                <td><strong>10 GB</strong></td>
+                                <td><strong>50 GB</strong> High-Speed</td>
+                                <td><strong>Scalable</strong> (100 GB base/m)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Price Lister Pro Engine</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Multi-currency &amp; bulk
+                                        modifiers</span></td>
+                                <td>Core Local</td>
+                                <td>Basic View</td>
+                                <td><strong>Full</strong></td>
+                                <td><strong>Full</strong></td>
+                                <td><strong>Pro + Market</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Customer Storefront &amp; Web Portal</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Live catalog link &amp;
+                                        WhatsApp orders</span></td>
+                                <td>&mdash;</td>
+                                <td>&mdash;</td>
+                                <td><strong>Standard</strong></td>
+                                <td><strong>Advanced</strong></td>
+                                <td><strong>Custom Domain &amp; SLA</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Role-Based Access Control</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Admin, Co-Admin, Manager,
+                                        Worker, Visitor</span></td>
+                                <td>Offline</td>
+                                <td>Owner Only</td>
+                                <td><strong>Included</strong></td>
+                                <td><strong>Full Matrix</strong></td>
+                                <td><strong>Granular Audit Trail</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Support &amp; Service Level</strong><br><span
+                                        style="font-size:0.78rem; color:var(--ink-muted);">Response speed &amp;
+                                        onboarding</span></td>
+                                <td>Self-Serve</td>
+                                <td>Community</td>
+                                <td>Standard Email</td>
+                                <td><strong>Priority 24/7</strong></td>
+                                <td><strong>Dedicated Success Manager</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Full Data Export (.xlsx &amp; .pdf)</strong></td>
+                                <td>Included</td>
+                                <td>Included</td>
+                                <td>Included</td>
+                                <td>Included</td>
+                                <td>Included</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- INCLUDED IN EVERY PLAN + GUARANTEES -->
+                <div class="grid-3" style="margin-top:2rem;">
+                    <div class="surface-card card-pad">
+                        <h3 style="font-size:1.08rem; font-weight:800; margin:0 0 0.45rem;">What’s Included in Every
+                            Cloud Plan</h3>
+                        <ul class="spec-list">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Secure Google OAuth 2.0 Single Sign-On</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>Real-time Cloud synchronization</span></li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg><span>100% isolated workspace environment</span></li>
+                        </ul>
+                    </div>
+                    <div class="surface-card card-pad">
+                        <h3 style="font-size:1.08rem; font-weight:800; margin:0 0 0.45rem;">One Plan Across Mobile &amp;
+                            Web</h3>
+                        <p style="font-size:0.88rem; color:var(--ink-secondary); margin:0;">
+                            Subscriptions apply at the Workspace level, uniting your Android devices and
+                            <code>pricelister.co</code> browser counters without double billing per platform.
+                        </p>
+                    </div>
+                    <div class="surface-card card-pad">
+                        <h3 style="font-size:1.08rem; font-weight:800; margin:0 0 0.45rem;">Zero Advertising &amp; Full
+                            Export</h3>
+                        <p style="font-size:0.88rem; color:var(--ink-secondary); margin:0;">
+                            Zero third-party ad networks on any tier. Export complete <code>.xlsx</code> workbooks and
+                            <code>.pdf</code> reports anytime with zero lock-in.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPANDED PLAN FAQ -->
+        <section class="eco-section">
+            <div class="eco-container">
+                <div class="section-header-block reveal">
+                    <span class="eyebrow-pill">Billing &amp; Quota FAQ</span>
+                    <h2 class="section-title">Questions About Plans &amp; Quotas.</h2>
+                </div>
+                <div class="faq-list-grid">
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="false">
+                                <span>Can a small shop use Android Offline Mode forever at $0?</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="faq-panel">
+                                Yes. Local offline catalogs, camera barcode scanning, customer and B2B invoices, thermal
+                                previews, PDF Z-Reports, and Excel import/export require zero paid subscription.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="false">
+                                <span>How do team seat quotas work across Small, Large, and Market plans?</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="faq-panel">
+                                Basic supports 1 owner account, Small Business includes 5 team members, Large Business
+                                includes 20 members with the full RBAC matrix, and Market Plan scales to 50+ seats.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="false">
+                                <span>What happens if I downgrade or cancel a paid Workspace plan?</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="faq-panel">
+                                You retain complete ownership of your records. Export full <code>.xlsx</code> and
+                                <code>.pdf</code> files anytime before reverting to Offline Mode.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button type="button" class="faq-trigger" aria-expanded="false">
+                                <span>Who can I contact for Market Plan custom domains or SLA?</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="faq-panel">
+                                Contact our enterprise desk at <a href="mailto:support@pricelister.com"
+                                    style="font-weight:700; text-decoration:underline;">support@pricelister.com</a> or
+                                <a href="mailto:anikusersamsung@gmail.com"
+                                    style="font-weight:700; text-decoration:underline;">anikusersamsung@gmail.com</a>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="eco-container">
+            <div class="footer-bottom" style="border-top:none; padding-top:0;">
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <img src="assets/Web.png" alt="Price Lister" width="26" height="26"
+                        style="border-radius:6px; background:#fff;">
+                    <span>&copy; <span class="js-current-year">2026</span> Price Lister Ecosystem • Subscription
+                        Plans.</span>
+                </div>
+                <div style="display:flex; gap:1.25rem; flex-wrap:wrap;">
+                    <a href="index.html">Root Home</a>
+                    <a href="pricelisterapp.html">Android Manual</a>
+                    <a href="pricelisterconsole.html">Console Manual</a>
+                    <a href="security.html">Security Brief</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms &amp; Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/omniverse.js"></script>
+</body>
+
+</html>
