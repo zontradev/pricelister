@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#BB3838">
     <title>Subscription Plans &amp; Full Quota Comparison — Price Lister Ecosystem</title>
     <meta name="description"
-        content="Simple, transparent pricing across Price Lister: Free Android Offline Foundation ($0) plus Basic ($2.99/mo), Small Business ($9.99/mo), Large Business ($39/mo), and Market Plan ($99/mo).">
-    <link rel="icon" type="image/svg+xml" href="assets/Web.png">
+        content="Simple, transparent pricing across Price Lister: Free Android Offline Foundation ($0) plus Single Team plans — Basic ($2.99/mo), Small Business ($9.99/mo), Large Business ($39.99/mo), Max Business ($99.99/mo, 50+ to 90–120 elastic seats) — and customizable Market Plan Store Passes (5–50 stores).">
+    <link rel="icon" type="image/svg+xml" href="assets/Pricelister-Logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -24,8 +24,8 @@
     <div class="site-header-wrap">
         <header id="site-header" class="site-header" role="banner">
             <a href="index.html" class="brand-link" aria-label="Price Lister Root Home">
-                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister official emblem" width="38"
-                        height="38"></div>
+                <div class="brand-mark"><img src="assets/Pricelister-Logo.svg" alt="Price Lister official emblem"
+                        width="38" height="38"></div>
                 <div class="brand-text-col">
                     <span class="brand-title">Price Lister</span>
                     <span class="brand-sub">Subscription Plans</span>
@@ -186,7 +186,8 @@
         aria-label="Full Screen Navigation Options">
         <div class="mobile-drawer-head">
             <div class="brand-link">
-                <div class="brand-mark"><img src="assets/Web.png" alt="Price Lister" width="38" height="38">
+                <div class="brand-mark"><img src="assets/Pricelister-Logo.svg" alt="Price Lister" width="38"
+                        height="38">
                 </div>
                 <div class="brand-text-col"><span class="brand-title">Price Lister</span><span
                         class="brand-sub">Subscription Plans</span></div>
@@ -281,8 +282,8 @@
             </div>
         </section>
 
-        <!-- CLOUD WORKSPACE TIERS (EXACT QUOTAS ALIGNED WITH PRICELISTER_WEB_CONSOLE) -->
-        <section class="eco-section" style="padding-top:1.5rem;">
+        <!-- INTERACTIVE PLANS & MARKET STORE PASS BUILDER -->
+        <section id="plans-builder" class="eco-section" style="padding-top:1.5rem;">
             <div class="eco-container">
                 <div class="section-header-block">
                     <span class="eyebrow-pill">Unified Cloud Workspace Tiers</span>
@@ -290,311 +291,595 @@
                     <p class="section-lead">
                         Every Cloud plan includes Google OAuth 2.0 Single Sign-On, real-time Cloud synchronization, a
                         100% isolated workspace environment, and full <code>.xlsx</code> &amp; <code>.pdf</code> export.
+                        Switch between <strong>Single Team</strong> plans and multi-store <strong>Market Plan</strong>
+                        Store Passes below.
                     </p>
                 </div>
 
-                <div class="pricing-grid">
-                    <!-- 1. Basic -->
-                    <article class="pricing-card">
-                        <span class="status-badge badge-neutral">Starter Cloud</span>
-                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Basic</h3>
-                        <div class="pricing-price">$2.99 <span class="pricing-period">/month</span></div>
-                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
-                            For solo founders, freelancers &amp; starter shops
-                        </p>
-                        <ul class="spec-list" style="margin-bottom:1.5rem;">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>1 Member</strong> account</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>50 Products</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>50 Invoices</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>50 Barcodes</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>500 MB</strong> Cloud Storage</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Full Data Export (.xlsx, .pdf)</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Real-time Cloud Sync</span></li>
-                        </ul>
-                        <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer" class="btn btn-glass"
-                            style="margin-top:auto; width:100%;">Get Started &rarr;</a>
-                    </article>
+                <!-- Option Toggles: Single Team | Market Plan  &  Monthly | Yearly (10% Off) -->
+                <div class="plans-controls-bar" role="region" aria-label="Plan mode and billing cycle controls">
+                    <div class="plan-switch-group">
+                        <span class="plan-switch-label">View</span>
+                        <div class="segmented-toggle" role="tablist" aria-label="Plan Type">
+                            <button type="button" class="seg-btn active" data-plan-mode="single" role="tab"
+                                aria-selected="true">
+                                Single Team
+                            </button>
+                            <button type="button" class="seg-btn" data-plan-mode="market" role="tab"
+                                aria-selected="false">
+                                Market Plan (5&ndash;50 Stores)
+                            </button>
+                        </div>
+                    </div>
 
-                    <!-- 2. Small Business -->
-                    <article class="pricing-card">
-                        <span class="status-badge badge-sage">Single Stores &amp; Teams</span>
-                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Small Business</h3>
-                        <div class="pricing-price">$9.99 <span class="pricing-period">/month</span></div>
-                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
-                            Perfect for single stores and boutique shops
-                        </p>
-                        <ul class="spec-list" style="margin-bottom:1.5rem;">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>5 Members</strong> included</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>200 Products</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>200 Invoices</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>500 Barcodes</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>10 GB</strong> Cloud Storage</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Price Lister Pro Access (Full)</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Role-Based Permissions &amp; Storefront</span></li>
-                        </ul>
-                        <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-primary" style="margin-top:auto; width:100%;">Get Started &rarr;</a>
-                    </article>
+                    <div class="plan-switch-group">
+                        <span class="plan-switch-label">Billing</span>
+                        <div class="segmented-toggle" role="group" aria-label="Billing Cycle">
+                            <button type="button" class="seg-btn active" data-billing-cycle="monthly">
+                                Monthly
+                            </button>
+                            <button type="button" class="seg-btn" data-billing-cycle="yearly">
+                                Yearly <span class="seg-btn-save">Save 10%</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-                    <!-- 3. Large Business (Recommended) -->
-                    <article class="pricing-card pricing-card-featured">
-                        <span class="status-badge badge-crimson">Recommended</span>
-                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Large Business</h3>
-                        <div class="pricing-price">$39 <span class="pricing-period">/month</span></div>
-                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
-                            For growing teams, distributors &amp; multi-location stores
-                        </p>
-                        <ul class="spec-list" style="margin-bottom:1.5rem;">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>20 Members</strong> included</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>1,000 Products</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>1,000 Invoices</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>10,000 Barcodes</strong> /month</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>50 GB</strong> High-Speed Storage</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Customer Web Portal &amp; WhatsApp</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Dedicated PDF Invoice Designer + Priority 24/7</span></li>
-                        </ul>
-                        <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-primary" style="margin-top:auto; width:100%;">Get Large &rarr;</a>
-                    </article>
+                <!-- PANEL 1: SINGLE TEAM PLANS -->
+                <div class="plans-view-panel active" data-plan-panel="single">
+                    <div class="pricing-grid">
+                        <!-- 1. Basic -->
+                        <article class="pricing-card">
+                            <span class="status-badge badge-neutral">Starter Cloud</span>
+                            <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Basic</h3>
+                            <div class="pricing-price-row">
+                                <div class="pricing-price">
+                                    <span class="pricing-amount" data-price-monthly="$2.99"
+                                        data-price-yearly="$2.69">$2.99</span>
+                                    <span class="pricing-period">/month</span>
+                                </div>
+                                <span class="pricing-strike" data-strike-for="basic"></span>
+                            </div>
+                            <div class="pricing-billing-note" data-billing-note-for="basic">Billed monthly &bull; 1
+                                single account</div>
+                            <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
+                                Stays simple for 1 single owner account &amp; starter shops
+                            </p>
+                            <ul class="spec-list" style="margin-bottom:1.5rem;">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>1 Member</strong> single account</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>50 Products</strong> &amp; <strong>50 Invoices</strong> (100
+                                        combined)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>50 Barcodes</strong> /month (separate)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>500 MB</strong> Cloud Storage</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span>Full Data Export (.xlsx, .pdf)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span>Real-time Cloud Sync</span></li>
+                            </ul>
+                            <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-glass" style="margin-top:auto; width:100%;">Get Started &rarr;</a>
+                        </article>
 
-                    <!-- 4. Market Plan -->
-                    <article class="pricing-card">
-                        <span class="status-badge badge-amber">Enterprise Scale</span>
-                        <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Market Plan</h3>
-                        <div class="pricing-price">$99 <span class="pricing-period">/month</span></div>
-                        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
-                            For large wholesale markets &amp; corporate distributors
-                        </p>
-                        <ul class="spec-list" style="margin-bottom:1.5rem;">
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>Up to 50+ Members</strong> (Scalable)</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>Unlimited Products</strong> (10k base/m)</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>Unlimited Invoices</strong> (10k base/m)</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>Unlimited Barcodes</strong></span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span><strong>Scalable Storage</strong> (100 GB base/m)</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Price Lister Pro + Market</span></li>
-                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.4">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg><span>Custom Domain, SLA &amp; Success Manager</span></li>
-                        </ul>
-                        <a href="mailto:support@pricelister.com?subject=Market%20Plan%20Inquiry" class="btn btn-primary"
-                            style="margin-top:auto; width:100%;">Contact Sales &rarr;</a>
-                    </article>
+                        <!-- 2. Small Business -->
+                        <article class="pricing-card">
+                            <span class="status-badge badge-sage">Single Stores &amp; Teams</span>
+                            <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Small Business</h3>
+                            <div class="pricing-price-row">
+                                <div class="pricing-price">
+                                    <span class="pricing-amount" data-price-monthly="$9.99"
+                                        data-price-yearly="$8.99">$9.99</span>
+                                    <span class="pricing-period">/month</span>
+                                </div>
+                                <span class="pricing-strike" data-strike-for="small"></span>
+                            </div>
+                            <div class="pricing-billing-note" data-billing-note-for="small">Billed monthly &bull; 5 team
+                                members</div>
+                            <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
+                                Flexible pooled record quota for active shops &amp; small teams
+                            </p>
+                            <ul class="spec-list" style="margin-bottom:1.5rem;">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>5 Members</strong> included</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>1,000 Flexible Records</strong> /month (e.g. 700 Invoices + 200
+                                        Products + 50 Clients + 50 Contacts)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>500 Barcodes</strong> /month (separate)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>10 GB</strong> Cloud Storage</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span>Price Lister Pro Access (Full)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span>Role-Based Permissions &amp; Storefront</span></li>
+                            </ul>
+                            <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary" style="margin-top:auto; width:100%;">Get Started &rarr;</a>
+                        </article>
+
+                        <!-- 3. Large Business (Recommended) -->
+                        <article class="pricing-card pricing-card-featured">
+                            <span class="status-badge badge-crimson">Recommended</span>
+                            <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Large Business</h3>
+                            <div class="pricing-price-row">
+                                <div class="pricing-price">
+                                    <span class="pricing-amount" data-price-monthly="$39.99"
+                                        data-price-yearly="$35.99">$39.99</span>
+                                    <span class="pricing-period">/month</span>
+                                </div>
+                                <span class="pricing-strike" data-strike-for="large"></span>
+                            </div>
+                            <div class="pricing-billing-note" data-billing-note-for="large">Billed monthly &bull; 20
+                                members max</div>
+                            <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.15rem;">
+                                High-volume pooled quota for distributors &amp; multi-counter teams
+                            </p>
+                            <ul class="spec-list" style="margin-bottom:1.5rem;">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>20 Members</strong></span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>10,000 Flexible Records</strong> /month (Products, Invoices,
+                                        Clients &amp; Contacts)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>10,000 Barcodes</strong> /month (separate)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>50 GB</strong> High-Speed Storage</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span>Customer Web Portal &amp; WhatsApp</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span>Dedicated PDF Invoice Designer + Priority 24/7</span></li>
+                            </ul>
+                            <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary" style="margin-top:auto; width:100%;">Get Large &rarr;</a>
+                        </article>
+
+                        <!-- 4. Max Business (Outlined Grey, Elastic 50+ to 90-120) -->
+                        <article class="pricing-card pricing-card-max">
+                            <span class="status-badge badge-amber">Single Owner &bull; Elastic Scale</span>
+                            <h3 style="font-size:1.25rem; font-weight:800; margin:0.75rem 0 0;">Max Business</h3>
+                            <div class="pricing-price-row">
+                                <div class="pricing-price">
+                                    <span class="pricing-amount" data-price-monthly="$99.99"
+                                        data-price-yearly="$89.99">$99.99</span>
+                                    <span class="pricing-period">/month</span>
+                                </div>
+                                <span class="pricing-strike" data-strike-for="max"></span>
+                            </div>
+                            <div class="pricing-billing-note" data-billing-note-for="max">Billed monthly &bull; 50+
+                                member seats</div>
+                            <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 0.85rem;">
+                                Built for 1 individual owner &amp; a large team with adaptive server-governed capacity
+                            </p>
+                            <ul class="spec-list" style="margin-bottom:1.5rem;">
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>50+ members</strong></span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>Unlimited Records Pool</strong> (10k+ /month baseline)</span>
+                                </li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>Unlimited Barcodes</strong> (separate)</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span><strong>100 GB+</strong> Scalable High-Speed Storage</span></li>
+                                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.4">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg><span>Custom Domain, SLA &amp; Dedicated Success Manager</span></li>
+                            </ul>
+                            <a href="mailto:support@pricelister.com?subject=Max%20Business%20Plan%20Inquiry"
+                                class="btn btn-primary" style="margin-top:auto; width:100%;">Start Max Business
+                                &rarr;</a>
+                        </article>
+                    </div>
+
+                    <!-- Max Business Elastic Architecture Callout -->
+                    <div class="max-architecture-callout">
+                        <div>
+                            <h4>Why Max Business Member Scaling Is Server-Governed (50+ to ~90&ndash;120)</h4>
+                            <p>
+                                Unlike fixed tiers, Max Business never hard-caps you at 50 seats upfront. Instead, Price
+                                Lister&rsquo;s backend continuously evaluates your team&rsquo;s active API concurrency,
+                                invoice volume, and per-member quota weight. Light read/cashier teams often scale
+                                smoothly to 90&ndash;120 members, whereas heavy write/export teams may pause
+                                automatically at an exact stability point (for example, member #89) to protect database
+                                latency. Need guaranteed multi-store seats? Switch to our customizable <a href="#market"
+                                    data-jump-market="true" style="color:var(--brand-crimson); font-weight:800;">Market
+                                    Plan Store Passes &rarr;</a>
+                            </p>
+                        </div>
+                        <button type="button" class="btn btn-glass" data-jump-market="true">
+                            Switch to Market Plan &rarr;
+                        </button>
+                    </div>
+
+                    <!-- DETAILED SIDE-BY-SIDE PLAN COMPARISON (SINGLE TEAM) -->
+                    <section id="matrix"
+                        style="margin-top:3rem; padding-top:2.5rem; border-top:1px solid var(--border-subtle);">
+                        <div class="section-header-block">
+                            <span class="eyebrow-pill">Plan Breakdown</span>
+                            <h2 class="section-title">Detailed Side-by-Side Plan Comparison.</h2>
+                            <p class="section-lead">
+                                Comprehensive comparison across Offline Free ($0) and all four Single Team Cloud tiers.
+                            </p>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table class="eco-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature / Metric</th>
+                                        <th>Offline ($0)</th>
+                                        <th>Basic ($2.99/mo)</th>
+                                        <th>Small Business ($9.99/mo)</th>
+                                        <th>Large Business ($39.99/mo)</th>
+                                        <th>Max Business ($99.99/mo)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Workspace Members</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Total team seats
+                                                &amp;
+                                                collaborators</span></td>
+                                        <td>1 Device</td>
+                                        <td><strong>1 Account</strong></td>
+                                        <td><strong>5 Members</strong></td>
+                                        <td><strong>20 Members</strong></td>
+                                        <td><strong>50+ Members</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Monthly Record Quota</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Products, invoices,
+                                                clients &amp; contacts</span></td>
+                                        <td>Local Device</td>
+                                        <td><strong>50 Prod + 50 Inv</strong><br><span
+                                                style="font-size:0.76rem; color:var(--ink-muted);">100 combined</span>
+                                        </td>
+                                        <td><strong>1,000 Flexible</strong> /mo<br><span
+                                                style="font-size:0.76rem; color:var(--ink-muted);">Any entity mix per
+                                                store</span></td>
+                                        <td><strong>10,000 Flexible</strong> /mo<br><span
+                                                style="font-size:0.76rem; color:var(--ink-muted);">Any entity mix per
+                                                store</span></td>
+                                        <td><strong>Unlimited Pool</strong><br><span
+                                                style="font-size:0.76rem; color:var(--ink-muted);">10k+ /mo
+                                                baseline</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Barcode &amp; QR Generation</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Counted separately
+                                                from records</span></td>
+                                        <td>On-Device</td>
+                                        <td><strong>50</strong> /month</td>
+                                        <td><strong>500</strong> /month</td>
+                                        <td><strong>10,000</strong> /month</td>
+                                        <td><strong>Unlimited</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Cloud Storage</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Product images, PDFs
+                                                &amp;
+                                                database</span></td>
+                                        <td>Device Storage</td>
+                                        <td><strong>500 MB</strong></td>
+                                        <td><strong>10 GB</strong></td>
+                                        <td><strong>50 GB</strong> High-Speed</td>
+                                        <td><strong>100 GB+</strong> Scalable</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Price Lister Pro Engine</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Multi-currency &amp;
+                                                bulk
+                                                modifiers</span></td>
+                                        <td>Core Local</td>
+                                        <td>Basic View</td>
+                                        <td><strong>Full</strong></td>
+                                        <td><strong>Full</strong></td>
+                                        <td><strong>Pro + Elastic Cluster</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Customer Storefront &amp; Web Portal</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Live catalog link
+                                                &amp;
+                                                WhatsApp orders</span></td>
+                                        <td>&mdash;</td>
+                                        <td>&mdash;</td>
+                                        <td><strong>Standard</strong></td>
+                                        <td><strong>Advanced</strong></td>
+                                        <td><strong>Custom Domain &amp; SLA</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Role-Based Access Control</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Admin, Co-Admin,
+                                                Manager,
+                                                Worker, Visitor</span></td>
+                                        <td>Offline</td>
+                                        <td>Owner Only</td>
+                                        <td><strong>Included</strong></td>
+                                        <td><strong>Full Matrix</strong></td>
+                                        <td><strong>Granular Audit Trail</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Support &amp; Service Level</strong><br><span
+                                                style="font-size:0.78rem; color:var(--ink-muted);">Response speed &amp;
+                                                onboarding</span></td>
+                                        <td>Self-Serve</td>
+                                        <td>Community</td>
+                                        <td>Standard Email</td>
+                                        <td><strong>Priority 24/7</strong></td>
+                                        <td><strong>Dedicated Success Manager</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Full Data Export (.xlsx &amp; .pdf)</strong></td>
+                                        <td>Included</td>
+                                        <td>Included</td>
+                                        <td>Included</td>
+                                        <td>Included</td>
+                                        <td>Included</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- PANEL 2: MARKET PLAN STORE PASS BUILDER -->
+                <div class="plans-view-panel" data-plan-panel="market">
+                    <div class="market-builder-grid">
+                        <!-- Left Column: Controls -->
+                        <div class="market-config-stack">
+                            <!-- Step 1: Choose Base Store Package -->
+                            <div class="surface-card card-pad">
+                                <span class="eyebrow-pill" style="margin-bottom:0.55rem;">Step 1 &bull; Store Pass
+                                    Tier</span>
+                                <h3 style="font-size:1.2rem; font-weight:800; margin:0 0 0.35rem;">Choose Your Per-Store
+                                    Package</h3>
+                                <p style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1.1rem;">
+                                    Every Store Pass provisions isolated Cloud databases for each branch or franchise
+                                    shop with multi-store volume discounts.
+                                </p>
+
+                                <div class="market-package-cards">
+                                    <button type="button" class="market-pkg-btn active" data-market-pkg="small">
+                                        <span class="status-badge badge-sage">Small Business Pack</span>
+                                        <h4>$9.99 <span>/store base</span></h4>
+                                        <p>5 members, 1,000 flexible records/mo, 500 barcodes, 10 GB storage per store.
+                                        </p>
+                                    </button>
+
+                                    <button type="button" class="market-pkg-btn" data-market-pkg="large">
+                                        <span class="status-badge badge-crimson">Large Business Pack</span>
+                                        <h4>$39.99 <span>/store base</span></h4>
+                                        <p>20 max members, 10,000 flexible records/mo, 10,000 barcodes, 50 GB storage
+                                            per store.</p>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Choose Store Pass Size -->
+                            <div class="surface-card card-pad">
+                                <div
+                                    style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+                                    <div>
+                                        <span class="eyebrow-pill" style="margin-bottom:0.4rem;">Step 2 &bull; Store
+                                            Pass Size</span>
+                                        <h3 style="font-size:1.2rem; font-weight:800; margin:0;">Select Number of Stores
+                                        </h3>
+                                    </div>
+                                    <span id="market-selected-label" class="status-badge badge-neutral">Small Business
+                                        &bull; 5 Stores</span>
+                                </div>
+
+                                <div class="pass-size-grid">
+                                    <button type="button" class="pass-size-pill active" data-pass-size="5">
+                                        <span class="pass-size-num">5</span>
+                                        <span class="pass-size-lbl">Stores</span>
+                                    </button>
+                                    <button type="button" class="pass-size-pill" data-pass-size="10">
+                                        <span class="pass-size-num">10</span>
+                                        <span class="pass-size-lbl">Stores</span>
+                                    </button>
+                                    <button type="button" class="pass-size-pill" data-pass-size="15">
+                                        <span class="pass-size-num">15</span>
+                                        <span class="pass-size-lbl">Stores</span>
+                                    </button>
+                                    <button type="button" class="pass-size-pill" data-pass-size="20">
+                                        <span class="pass-size-num">20</span>
+                                        <span class="pass-size-lbl">Stores</span>
+                                    </button>
+                                    <button type="button" class="pass-size-pill" data-pass-size="25">
+                                        <span class="pass-size-num">25</span>
+                                        <span class="pass-size-lbl">Stores</span>
+                                    </button>
+                                    <button type="button" class="pass-size-pill" data-pass-size="30">
+                                        <span class="pass-size-num">30</span>
+                                        <span class="pass-size-lbl">Stores</span>
+                                    </button>
+                                    <button type="button" class="pass-size-pill" data-pass-size="50">
+                                        <span class="pass-size-num">50</span>
+                                        <span class="pass-size-lbl">Stores</span>
+                                    </button>
+                                </div>
+
+                                <div class="quick-example-row">
+                                    <span style="font-size:0.78rem; font-weight:700; color:var(--ink-muted);">Quick
+                                        Presets:</span>
+                                    <button type="button" class="quick-preset-chip" data-quick-preset="small:5">Small /
+                                        5 &rarr; $44.99</button>
+                                    <button type="button" class="quick-preset-chip" data-quick-preset="large:5">Large /
+                                        5 &rarr; $179.99</button>
+                                    <button type="button" class="quick-preset-chip" data-quick-preset="small:25">Small /
+                                        25 &rarr; $204.99</button>
+                                    <button type="button" class="quick-preset-chip" data-quick-preset="large:50">Large /
+                                        50 &rarr; $1,559.99</button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Full Store Pass Matrix -->
+                            <div class="surface-card card-pad">
+                                <h3 style="font-size:1.1rem; font-weight:800; margin:0 0 0.35rem;">Market Store Pass
+                                    Volume Matrix</h3>
+                                <p style="font-size:0.84rem; color:var(--ink-muted); margin:0 0 1rem;">
+                                    Click any row below to load that exact Store Pass bundle into your live quote.
+                                </p>
+                                <div class="table-scroll">
+                                    <table class="eco-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Pass Size</th>
+                                                <th>Small Pack (Retail &rarr; Market)</th>
+                                                <th>Large Pack (Retail &rarr; Market)</th>
+                                                <th>Max Team Seats</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="market-matrix-body">
+                                            <!-- Populated dynamically by omniverse.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Live Outlined-Grey Quote Summary Card -->
+                        <aside class="market-quote-card" aria-live="polite">
+                            <div>
+                                <div
+                                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                                    <span id="mq-pkg-badge" class="status-badge badge-crimson">SMALL BUSINESS MARKET
+                                        PASS</span>
+                                    <span id="mq-save-badge" class="status-badge badge-sage">Save 10%</span>
+                                </div>
+
+                                <h3 id="mq-headline"
+                                    style="font-size:1.35rem; font-weight:800; color:var(--ink-primary); margin:0.85rem 0 0.25rem;">
+                                    Small Business &times; 5 Store Passes
+                                </h3>
+                                <p id="mq-subline" style="font-size:0.86rem; color:var(--ink-muted); margin:0 0 1rem;">
+                                    Provision 5 isolated storefronts under one commercial agreement.
+                                </p>
+
+                                <div class="market-math-bar">
+                                    <span id="mq-math-expr">$9.99 &times; 5 stores = $49.95/mo</span>
+                                    <strong id="mq-math-discount" style="color:var(--tone-sage);">-&thinsp;$4.96/mo
+                                        bundle</strong>
+                                </div>
+
+                                <div
+                                    style="display:flex; align-items:baseline; flex-wrap:wrap; gap:0.55rem; margin-top:1.15rem;">
+                                    <span id="mq-final-price"
+                                        style="font-size:clamp(2.1rem, 3vw, 2.75rem); font-weight:800; letter-spacing:-0.04em; color:var(--ink-primary); line-height:1;">$44.99</span>
+                                    <span id="mq-period-label"
+                                        style="font-size:0.9rem; font-weight:600; color:var(--ink-muted);">/month</span>
+                                    <span id="mq-retail-strike" class="pricing-strike">$49.95/mo</span>
+                                </div>
+                                <div id="mq-yearly-note"
+                                    style="font-size:0.8rem; font-weight:600; color:var(--tone-sage); margin-top:0.35rem; min-height:1.2rem;">
+                                    $9.00 per store/mo &bull; Switch to Yearly to save 10%
+                                </div>
+
+                                <div class="market-kpis-grid">
+                                    <div class="market-kpi-tile">
+                                        <div class="market-kpi-val" id="mq-kpi-stores">5 Store Passes</div>
+                                        <div class="market-kpi-lbl">Isolated Store Workspaces</div>
+                                    </div>
+                                    <div class="market-kpi-tile">
+                                        <div class="market-kpi-val" id="mq-kpi-members">25 Members Max</div>
+                                        <div class="market-kpi-lbl">5 seats per store workspace</div>
+                                    </div>
+                                    <div class="market-kpi-tile">
+                                        <div class="market-kpi-val" id="mq-kpi-quotas">5,000 Records / mo</div>
+                                        <div class="market-kpi-lbl">1,000/store (Inv, SKU, Contacts)</div>
+                                    </div>
+                                    <div class="market-kpi-tile">
+                                        <div class="market-kpi-val" id="mq-kpi-storage">2,500 Barcodes &bull; 50 GB
+                                        </div>
+                                        <div class="market-kpi-lbl">Separate Barcodes &amp; Storage</div>
+                                    </div>
+                                </div>
+
+                                <ul class="spec-list" style="margin-bottom:1.35rem;">
+                                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg><span>All platforms included: Android, Desktop, &amp; Web Console</span>
+                                    </li>
+                                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg><span>Flexible records pool per store (Barcodes stay separate)</span></li>
+                                    <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg><span>Dedicated Market Admin oversight &amp; onboarding support</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                                <a id="mq-cta-mail"
+                                    href="mailto:support@pricelister.com?subject=Market%20Plan%20Store%20Pass%20Inquiry"
+                                    class="btn btn-primary" style="width:100%; font-weight:800;">Request This Store Pass
+                                    &rarr;</a>
+                                <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer"
+                                    class="btn btn-glass" style="width:100%; border-color:#C4C8D0;">Open pricelister.co
+                                    &rarr;</a>
+                            </div>
+                        </aside>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- DETAILED SIDE-BY-SIDE PLAN COMPARISON -->
-        <section id="matrix" class="eco-section eco-section-surface">
+        <!-- INCLUDED IN EVERY PLAN + GUARANTEES -->
+        <section class="eco-section eco-section-surface" style="padding-top:2.5rem;">
             <div class="eco-container">
-                <div class="section-header-block reveal">
-                    <span class="eyebrow-pill">Plan Breakdown</span>
-                    <h2 class="section-title">Detailed Side-by-Side Plan Comparison.</h2>
-                    <p class="section-lead">
-                        Comprehensive comparison across Offline Free ($0) and all four Price Lister Cloud plans.
-                    </p>
-                </div>
-
-                <div class="table-scroll reveal">
-                    <table class="eco-table">
-                        <thead>
-                            <tr>
-                                <th>Feature / Metric</th>
-                                <th>Offline ($0)</th>
-                                <th>Basic ($2.99/mo)</th>
-                                <th>Small Business ($9.99/mo)</th>
-                                <th>Large Business ($39/mo)</th>
-                                <th>Market Plan ($99/mo)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Workspace Members</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Total team seats &amp;
-                                        collaborators</span></td>
-                                <td>1 Device</td>
-                                <td><strong>1</strong></td>
-                                <td><strong>5</strong></td>
-                                <td><strong>20</strong></td>
-                                <td><strong>Up to 50+</strong><br><span
-                                        style="font-size:0.76rem; color:var(--ink-muted);">Scalable when
-                                        required</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Products / Month</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Active listings &amp;
-                                        variations</span></td>
-                                <td>Local Device</td>
-                                <td><strong>50</strong> /month</td>
-                                <td><strong>200</strong> /month</td>
-                                <td><strong>1,000</strong> /month</td>
-                                <td><strong>Unlimited</strong> (10k base/m)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Invoices / Month</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Customer &amp; B2B sales
-                                        bills</span></td>
-                                <td>Local Device</td>
-                                <td><strong>50</strong> /month</td>
-                                <td><strong>200</strong> /month</td>
-                                <td><strong>1,000</strong> /month</td>
-                                <td><strong>Unlimited</strong> (10k base/m)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Barcode &amp; QR Generation</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Code-128, EAN-13 &amp; QR
-                                        labels</span></td>
-                                <td>On-Device</td>
-                                <td><strong>50</strong> /month</td>
-                                <td><strong>500</strong> /month</td>
-                                <td><strong>10,000</strong> /month</td>
-                                <td><strong>Unlimited</strong></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Cloud Storage</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Product images, PDFs &amp;
-                                        database</span></td>
-                                <td>Device Storage</td>
-                                <td><strong>500 MB</strong></td>
-                                <td><strong>10 GB</strong></td>
-                                <td><strong>50 GB</strong> High-Speed</td>
-                                <td><strong>Scalable</strong> (100 GB base/m)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Price Lister Pro Engine</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Multi-currency &amp; bulk
-                                        modifiers</span></td>
-                                <td>Core Local</td>
-                                <td>Basic View</td>
-                                <td><strong>Full</strong></td>
-                                <td><strong>Full</strong></td>
-                                <td><strong>Pro + Market</strong></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Customer Storefront &amp; Web Portal</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Live catalog link &amp;
-                                        WhatsApp orders</span></td>
-                                <td>&mdash;</td>
-                                <td>&mdash;</td>
-                                <td><strong>Standard</strong></td>
-                                <td><strong>Advanced</strong></td>
-                                <td><strong>Custom Domain &amp; SLA</strong></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Role-Based Access Control</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Admin, Co-Admin, Manager,
-                                        Worker, Visitor</span></td>
-                                <td>Offline</td>
-                                <td>Owner Only</td>
-                                <td><strong>Included</strong></td>
-                                <td><strong>Full Matrix</strong></td>
-                                <td><strong>Granular Audit Trail</strong></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Support &amp; Service Level</strong><br><span
-                                        style="font-size:0.78rem; color:var(--ink-muted);">Response speed &amp;
-                                        onboarding</span></td>
-                                <td>Self-Serve</td>
-                                <td>Community</td>
-                                <td>Standard Email</td>
-                                <td><strong>Priority 24/7</strong></td>
-                                <td><strong>Dedicated Success Manager</strong></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Full Data Export (.xlsx &amp; .pdf)</strong></td>
-                                <td>Included</td>
-                                <td>Included</td>
-                                <td>Included</td>
-                                <td>Included</td>
-                                <td>Included</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- INCLUDED IN EVERY PLAN + GUARANTEES -->
-                <div class="grid-3" style="margin-top:2rem;">
+                <div class="grid-3">
                     <div class="surface-card card-pad">
                         <h3 style="font-size:1.08rem; font-weight:800; margin:0 0 0.45rem;">What’s Included in Every
                             Cloud Plan</h3>
@@ -665,7 +950,10 @@
                             </button>
                             <div class="faq-panel">
                                 Basic supports 1 owner account, Small Business includes 5 team members, Large Business
-                                includes 20 members with the full RBAC matrix, and Market Plan scales to 50+ seats.
+                                caps at 20 members with the full RBAC matrix, and Max Business ($99.99/mo) provides a
+                                1-owner + 50+ guaranteed baseline that scales elastically up to ~90&ndash;120 seats
+                                under real-time server quota load. Multi-store chains can configure 5&ndash;50 Store
+                                Passes in our Market Plan tab.
                             </div>
                         </div>
                     </div>
@@ -709,7 +997,7 @@
         <div class="eco-container">
             <div class="footer-bottom" style="border-top:none; padding-top:0;">
                 <div style="display:flex; align-items:center; gap:0.65rem;">
-                    <img src="assets/Web.png" alt="Price Lister" width="26" height="26"
+                    <img src="assets/Pricelister-Logo.svg" alt="Price Lister" width="26" height="26"
                         style="border-radius:6px; background:#fff;">
                     <span>&copy; <span class="js-current-year">2026</span> Price Lister Ecosystem • Subscription
                         Plans.</span>

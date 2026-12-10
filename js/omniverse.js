@@ -384,12 +384,308 @@
         });
     }
 
+    function initPlansAndMarketBuilder() {
+        const planModeBtns = document.querySelectorAll('[data-plan-mode]');
+        const planPanels = document.querySelectorAll('[data-plan-panel]');
+        const billingBtns = document.querySelectorAll('[data-billing-cycle]');
+        if (!planModeBtns.length && !billingBtns.length) return;
+
+        let activeMode = (window.location.hash === '#market' || window.location.search.indexOf('mode=market') !== -1) ? 'market' : 'single';
+        let billingCycle = 'monthly';
+        let marketPkg = 'small';
+        let marketPassSize = 5;
+
+        const YEARLY_MULTIPLIER = 0.90;
+        const PASS_SIZES = [5, 10, 15, 20, 25, 30, 50];
+        const MARKET_PACKS = {
+            small: {
+                key: 'small',
+                label: 'Small Business',
+                badgeText: 'SMALL BUSINESS MARKET PASS',
+                unitRetail: 9.99,
+                membersPerStore: 5,
+                recordsPerStore: 1000,
+                barcodesPerStore: 500,
+                storageGbPerStore: 10,
+                monthlyBundle: {
+                    5: 44.99,
+                    10: 87.99,
+                    15: 128.99,
+                    20: 167.99,
+                    25: 204.99,
+                    30: 239.99,
+                    50: 389.99
+                }
+            },
+            large: {
+                key: 'large',
+                label: 'Large Business',
+                badgeText: 'LARGE BUSINESS MARKET PASS',
+                unitRetail: 39.99,
+                membersPerStore: 20,
+                recordsPerStore: 10000,
+                barcodesPerStore: 10000,
+                storageGbPerStore: 50,
+                monthlyBundle: {
+                    5: 179.99,
+                    10: 349.99,
+                    15: 509.99,
+                    20: 663.99,
+                    25: 809.99,
+                    30: 959.99,
+                    50: 1559.99
+                }
+            }
+        };
+
+        const SINGLE_NOTES = {
+            monthly: {
+                basic: 'Same low flat rate for 1 solo account',
+                small: '1,000 flexible records/mo (e.g. 700 inv / 200 sku / 50+50 contacts)',
+                large: '10,000 flexible records/mo • Barcodes separate (10k/mo)',
+                max: '50+ Guaranteed • Adaptive up to ~90–120'
+            },
+            yearly: {
+                basic: 'Billed $32.28/yr • Save 10% ($3.60/yr)',
+                small: 'Billed $107.88/yr • Save 10% ($12.00/yr)',
+                large: 'Billed $431.88/yr • Save 10% ($48.00/yr)',
+                max: 'Billed $1,079.88/yr • Save 10% ($120.00/yr)'
+            }
+        };
+
+        const fmtMoney = (n) => {
+            const rounded = Math.round((n + Number.EPSILON) * 100) / 100;
+            return '$' + rounded.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
+
+        const fmtNum = (n) => n.toLocaleString('en-US');
+
+        function renderPlanMode() {
+            planModeBtns.forEach((btn) => {
+                const match = btn.getAttribute('data-plan-mode') === activeMode;
+                btn.classList.toggle('active', match);
+                btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+            });
+            planPanels.forEach((panel) => {
+                panel.classList.toggle('active', panel.getAttribute('data-plan-panel') === activeMode);
+            });
+        }
+
+        function renderSingleCards() {
+            const isYearly = billingCycle === 'yearly';
+            document.querySelectorAll('.pricing-amount[data-price-monthly]').forEach((el) => {
+                const val = el.getAttribute(isYearly ? 'data-price-yearly' : 'data-price-monthly');
+                if (val) el.textContent = val.startsWith('$') ? val : '$' + val;
+            });
+            document.querySelectorAll('[data-strike-for]').forEach((el) => {
+                el.style.display = isYearly ? 'inline' : 'none';
+            });
+            Object.keys(SINGLE_NOTES.monthly).forEach((tierKey) => {
+                const noteEl = document.querySelector(`[data-billing-note-for="${tierKey}"]`);
+                if (noteEl) {
+                    noteEl.textContent = SINGLE_NOTES[billingCycle][tierKey];
+                }
+            });
+        }
+
+        function computeMarketRate(packKey, size) {
+            const cfg = MARKET_PACKS[packKey];
+            const retailMo = Math.round((cfg.unitRetail * size + Number.EPSILON) * 100) / 100;
+            const marketMo = cfg.monthlyBundle[size];
+            const effectiveMo = billingCycle === 'yearly'
+                ? Math.round((marketMo * YEARLY_MULTIPLIER + Number.EPSILON) * 100) / 100
+                : marketMo;
+            const annualBilled = Math.round((effectiveMo * 12 + Number.EPSILON) * 100) / 100;
+            const monthlySaved = Math.max(0, retailMo - effectiveMo);
+            const savePct = retailMo > 0 ? Math.round((monthlySaved / retailMo) * 100) : 0;
+            return { cfg, size, retailMo, marketMo, effectiveMo, annualBilled, monthlySaved, savePct };
+        }
+
+        function renderMarketBuilder() {
+            const isYearly = billingCycle === 'yearly';
+            const data = computeMarketRate(marketPkg, marketPassSize);
+            const { cfg, size, retailMo, effectiveMo, annualBilled, monthlySaved, savePct } = data;
+            const perStoreRate = effectiveMo / size;
+
+            document.querySelectorAll('[data-market-pkg]').forEach((btn) => {
+                const match = btn.getAttribute('data-market-pkg') === marketPkg;
+                btn.classList.toggle('active', match);
+                btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+            });
+
+            document.querySelectorAll('[data-pass-size]').forEach((pill) => {
+                const match = Number(pill.getAttribute('data-pass-size')) === marketPassSize;
+                pill.classList.toggle('active', match);
+            });
+
+            const selLabel = document.getElementById('market-selected-label');
+            if (selLabel) selLabel.textContent = `${size} Store Passes Selected`;
+
+            const badgeEl = document.getElementById('mq-pkg-badge');
+            const saveBadgeEl = document.getElementById('mq-save-badge');
+            const headEl = document.getElementById('mq-headline');
+            const subEl = document.getElementById('mq-subline');
+            const mathExprEl = document.getElementById('mq-math-expr');
+            const mathDiscEl = document.getElementById('mq-math-discount');
+            const priceEl = document.getElementById('mq-final-price');
+            const periodEl = document.getElementById('mq-period-label');
+            const strikeEl = document.getElementById('mq-retail-strike');
+            const yearlyNoteEl = document.getElementById('mq-yearly-note');
+            const kpiStoresEl = document.getElementById('mq-kpi-stores');
+            const kpiMembersEl = document.getElementById('mq-kpi-members');
+            const kpiQuotasEl = document.getElementById('mq-kpi-quotas');
+            const kpiStorageEl = document.getElementById('mq-kpi-storage');
+            const ctaEl = document.getElementById('mq-cta-mail');
+
+            if (badgeEl) badgeEl.textContent = cfg.badgeText;
+            if (saveBadgeEl) saveBadgeEl.textContent = `Save ${savePct}% vs Single-Store`;
+            if (headEl) headEl.textContent = `${cfg.label} × ${size} Store Passes`;
+            if (subEl) {
+                subEl.textContent = `Provision ${size} isolated ${cfg.label} workspaces under unified Market Admin governance.`;
+            }
+            if (mathExprEl) {
+                mathExprEl.textContent = `${fmtMoney(cfg.unitRetail)} × ${size} stores = ${fmtMoney(retailMo)}/mo`;
+            }
+            if (mathDiscEl) {
+                mathDiscEl.textContent = `-${fmtMoney(monthlySaved)}/mo bundle`;
+            }
+            if (priceEl) {
+                priceEl.textContent = fmtMoney(effectiveMo);
+            }
+            if (periodEl) {
+                periodEl.textContent = isYearly ? '/mo (billed yearly)' : '/month';
+            }
+            if (strikeEl) {
+                strikeEl.textContent = `${fmtMoney(retailMo)}/mo`;
+            }
+            if (yearlyNoteEl) {
+                yearlyNoteEl.textContent = isYearly
+                    ? `${fmtMoney(perStoreRate)}/store • Billed ${fmtMoney(annualBilled)}/yr (10% annual discount applied)`
+                    : `${fmtMoney(perStoreRate)} per store/mo • Switch to Yearly to save 10%`;
+            }
+
+            if (kpiStoresEl) kpiStoresEl.textContent = `${size} Store Passes`;
+            if (kpiMembersEl) {
+                kpiMembersEl.textContent = `${fmtNum(size * cfg.membersPerStore)} Members Max`;
+                const subLbl = kpiMembersEl.nextElementSibling;
+                if (subLbl) subLbl.textContent = `${cfg.membersPerStore} seats per store workspace`;
+            }
+            if (kpiQuotasEl) {
+                kpiQuotasEl.textContent = `${fmtNum(size * cfg.recordsPerStore)} Records / mo`;
+                const subLbl = kpiQuotasEl.nextElementSibling;
+                if (subLbl) subLbl.textContent = `${fmtNum(cfg.recordsPerStore)}/store (Inv, SKU, Contacts)`;
+            }
+            if (kpiStorageEl) {
+                kpiStorageEl.textContent = `${fmtNum(size * cfg.barcodesPerStore)} Barcodes • ${fmtNum(size * cfg.storageGbPerStore)} GB`;
+            }
+            if (ctaEl) {
+                const cycleText = isYearly ? 'Yearly' : 'Monthly';
+                const subject = encodeURIComponent(`Market Plan Order - ${cfg.label} (${size} Stores, ${cycleText})`);
+                const body = encodeURIComponent(
+                    `Hello Price Lister Sales,\n\nI would like to set up a custom Market Plan:\n` +
+                    `- Package Tier: ${cfg.label}\n` +
+                    `- Store Pass Size: ${size} Stores\n` +
+                    `- Billing Cycle: ${cycleText}\n` +
+                    `- Quoted Price: ${fmtMoney(effectiveMo)}/month\n`
+                );
+                ctaEl.href = `mailto:support@pricelister.com?subject=${subject}&body=${body}`;
+            }
+
+            const matrixBody = document.getElementById('market-matrix-body');
+            if (matrixBody) {
+                matrixBody.innerHTML = PASS_SIZES.map((s) => {
+                    const sm = computeMarketRate('small', s);
+                    const lg = computeMarketRate('large', s);
+                    const isRowActive = s === marketPassSize;
+                    const rowBg = isRowActive ? 'background:#F4F4F5; font-weight:600;' : '';
+                    return `<tr data-matrix-size="${s}" style="cursor:pointer; ${rowBg}">
+                        <td><strong>${s} Stores</strong></td>
+                        <td><span class="pricing-strike">${fmtMoney(sm.retailMo)}</span> &rarr; <strong>${fmtMoney(sm.effectiveMo)}/mo</strong></td>
+                        <td><span class="pricing-strike">${fmtMoney(lg.retailMo)}</span> &rarr; <strong>${fmtMoney(lg.effectiveMo)}/mo</strong></td>
+                        <td>${fmtNum(s * 5)} (Small) / ${fmtNum(s * 20)} (Large)</td>
+                    </tr>`;
+                }).join('');
+
+                matrixBody.querySelectorAll('tr[data-matrix-size]').forEach((tr) => {
+                    tr.addEventListener('click', () => {
+                        marketPassSize = Number(tr.getAttribute('data-matrix-size')) || 5;
+                        renderMarketBuilder();
+                    });
+                });
+            }
+        }
+
+        function renderAllPricing() {
+            billingBtns.forEach((btn) => {
+                const match = btn.getAttribute('data-billing-cycle') === billingCycle;
+                btn.classList.toggle('active', match);
+                btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+            });
+            renderPlanMode();
+            renderSingleCards();
+            renderMarketBuilder();
+        }
+
+        planModeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeMode = btn.getAttribute('data-plan-mode') || 'single';
+                renderPlanMode();
+            });
+        });
+
+        billingBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                billingCycle = btn.getAttribute('data-billing-cycle') || 'monthly';
+                renderAllPricing();
+            });
+        });
+
+        document.querySelectorAll('[data-market-pkg]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                marketPkg = btn.getAttribute('data-market-pkg') || 'small';
+                renderMarketBuilder();
+            });
+        });
+
+        document.querySelectorAll('[data-pass-size]').forEach((pill) => {
+            pill.addEventListener('click', () => {
+                marketPassSize = Number(pill.getAttribute('data-pass-size')) || 5;
+                renderMarketBuilder();
+            });
+        });
+
+        document.querySelectorAll('[data-quick-preset]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const raw = chip.getAttribute('data-quick-preset') || '';
+                const parts = raw.split(':');
+                if (parts.length === 2 && MARKET_PACKS[parts[0]]) {
+                    marketPkg = parts[0];
+                    marketPassSize = Number(parts[1]) || 5;
+                    activeMode = 'market';
+                    renderAllPricing();
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-jump-market]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeMode = 'market';
+                renderPlanMode();
+                const sec = document.getElementById('plans-builder') || document.getElementById('main-content');
+                if (sec) sec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+            });
+        });
+
+        renderAllPricing();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         initHeaderEffects();
         initDropdowns();
         initMobileDrawer();
         initTabs();
         initMobileSkinStudio();
+        initPlansAndMarketBuilder();
         initScrollReveal();
         initDocScrollSpyAndFilter();
         initFaqAccordions();
