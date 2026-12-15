@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#BB3838">
+    <title>Account &amp; Profile — Subscription &amp; Portal Access | Price Lister</title>
+    <meta name="description"
+        content="Manage your Price Lister Firebase account, view your live Mobile &amp; Web subscription plan and quotas, edit your community profile, and launch the Web Console portal.">
+    <link rel="icon" type="image/svg+xml" href="assets/Pricelister-Logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/omniverse.css">
+    <link rel="stylesheet" href="css/profile-portal.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to Account &amp; Profile</a>
+
+    <!-- FIXED ZERO-JUMP HEADER -->
+    <div class="site-header-wrap">
+        <header id="site-header" class="site-header" role="banner">
+            <a href="index.html" class="brand-link" aria-label="Price Lister Root Home">
+                <div class="brand-mark"><img src="assets/Pricelister-Logo.svg" alt="Price Lister official emblem"
+                        width="38" height="38"></div>
+                <div class="brand-text-col">
+                    <span class="brand-title">Price Lister</span>
+                    <span class="brand-sub">Account Profile</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Application</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="index.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Root Home Overview</span><span
+                                    class="dropdown-link-desc">Introduction, story, trust &amp; platforms</span></span>
+                        </a>
+                        <a href="index.html#origin" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Origin &amp; Vision</span><span
+                                    class="dropdown-link-desc">How Price Lister was established</span></span>
+                        </a>
+                        <a href="index.html#industries" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">12 Supported Industries</span><span
+                                    class="dropdown-link-desc">Commercial presets across sectors</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="platforms.html" class="nav-item-link">Platforms View</a>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Guide</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="pricelisterapp.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Android App Manual</span><span
+                                    class="dropdown-link-desc">pricelisterapp.html • Mobile POS &amp; offline
+                                    sync</span></span>
+                        </a>
+                        <a href="pricelisterconsole.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Web SaaS Console Manual</span><span
+                                    class="dropdown-link-desc">pricelisterconsole.html • Browser enterprise
+                                    suite</span></span>
+                        </a>
+                        <a href="pricelisterios.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">iOS Companion Guide</span><span
+                                    class="dropdown-link-desc">pricelisterios.html • iPhone &amp; iPadOS
+                                    edition</span></span>
+                        </a>
+                        <a href="pricelisterdesktop.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                                    <path d="M2 14h20"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Desktop Workstation Guide</span><span
+                                    class="dropdown-link-desc">pricelisterdesktop.html • Win / macOS /
+                                    Linux</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Trust &amp; Legal</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-panel" role="menu">
+                        <a href="security.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Security &amp; Data Safety</span><span
+                                    class="dropdown-link-desc">Workspace isolation, OAuth &amp; account
+                                    deletion</span></span>
+                        </a>
+                        <a href="privacy.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Privacy Policy</span><span
+                                    class="dropdown-link-desc">Zero ad tracking &amp; multi-platform
+                                    privacy</span></span>
+                        </a>
+                        <a href="terms.html" class="dropdown-link" role="menuitem">
+                            <span class="dropdown-link-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                </svg></span>
+                            <span><span class="dropdown-link-title">Terms &amp; Conditions</span><span
+                                    class="dropdown-link-desc">Customer ownership &amp; license terms</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="subscription.html" class="nav-item-link">Plan</a>
+                <a href="community.html" class="nav-item-link">Community</a>
+            </nav>
+
+            <div class="header-cta-group">
+                <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open navigation options"
+                    aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round">
+                        <circle cx="5" cy="7" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="7" x2="20" y2="7"></line>
+                        <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="12" x2="20" y2="12"></line>
+                        <circle cx="5" cy="17" r="1.2" fill="currentColor" stroke="none"></circle>
+                        <line x1="9" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <!-- MOBILE DIALOG -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Mobile Navigation Dialog">
+        <div class="mobile-drawer-head">
+            <a href="index.html" class="brand-link" style="color:var(--ink-primary);">
+                <div class="brand-mark"><img src="assets/Pricelister-Logo.svg" alt="Price Lister" width="32"
+                        height="32"></div>
+                <span class="brand-title" style="color:var(--ink-primary);">Price Lister</span>
+            </a>
+            <button type="button" id="mobile-menu-close" class="mobile-drawer-close"
+                aria-label="Close navigation dialog">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-nav-group">
+            <div class="mobile-nav-label">Router</div>
+            <a href="index.html" class="mobile-nav-link">Application Home</a>
+            <a href="platforms.html" class="mobile-nav-link">Platforms View</a>
+            <a href="subscription.html" class="mobile-nav-link">Plan (Subscription Tiers)</a>
+            <a href="community.html" class="mobile-nav-link">Community</a>
+            <a href="profile.html" class="mobile-nav-link active">Account &amp; Profile</a>
+        </div>
+    </aside>
+
+    <main id="main-content" style="padding-top:calc(var(--nav-height) + 32px);padding-bottom:72px;min-height:82vh;">
+        <div style="max-width:1120px;margin:0 auto;padding:0 var(--edge-gutter);">
+            <div id="pl-profile-page-root">
+                <div class="pl-portal-card">Loading your account profile...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand-link" style="margin-bottom:14px;">
+                        <div class="brand-mark"><img src="assets/Pricelister-Logo.svg" alt="Price Lister" width="38"
+                                height="38"></div>
+                        <div class="brand-text-col">
+                            <span class="brand-title" style="color:#FFFFFF;">Price Lister</span>
+                            <span class="brand-sub" style="color:#A1A1AA;">Account &amp; Portal</span>
+                        </div>
+                    </div>
+                    <p class="footer-brand-desc">
+                        Unified account, subscription management, and Web Console access for Price Lister merchants.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Router</h4>
+                    <div class="footer-link-stack">
+                        <a href="index.html">Application Home</a>
+                        <a href="platforms.html">Platforms View</a>
+                        <a href="subscription.html">Plan &amp; Quotas</a>
+                        <a href="community.html">Community</a>
+                        <a href="profile.html">Account Profile</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Trust &amp; Legal</h4>
+                    <div class="footer-link-stack">
+                        <a href="security.html">Security &amp; Data Safety</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Terms &amp; Conditions</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Portal</h4>
+                    <div class="footer-link-stack">
+                        <a href="https://pricelister.co" target="_blank" rel="noopener noreferrer">Open Web Console (pricelister.co)</a>
+                        <a href="mailto:support@pricelister.com">support@pricelister.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; <span class="js-current-year">2026</span> Price Lister Ecosystem • Account Profile.</div>
+                <div>Mobile Quality Studio &bull; Zero Ads &bull; 100% Data Ownership</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/omniverse.js"></script>
+    <script src="js/profile-portal.js"></script>
+</body>
+
+</html>
