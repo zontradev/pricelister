@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#BB3838">
-    <title>Community â€” Discussions, Q&amp;A &amp; Support | Price Lister</title>
+    <title>Community</title>
     <meta name="description"
         content="Price Lister Community: collaborate with fellow merchants, ask Q&amp;A, read official announcements, share ideas, and manage support under community guidelines.">
     <link rel="icon" type="image/svg+xml" href="assets/Pricelister-Logo.svg">
@@ -262,7 +262,8 @@
                     <button type="button" class="comm-nav-btn" data-tab="activity">My Activity</button>
                     <button type="button" class="comm-nav-btn" data-tab="guidelines">Community Guidelines</button>
                     <button type="button" id="comm-nav-moderation" class="comm-nav-btn" data-tab="moderation"
-                        style="display:none;">Moderation Queue <span class="comm-badge comm-badge-crimson">Mod</span></button>
+                        style="display:none;">Moderation Queue <span
+                            class="comm-badge comm-badge-crimson">Mod</span></button>
                 </aside>
 
                 <section id="comm-stage" class="comm-panel" aria-live="polite">
@@ -273,45 +274,55 @@
     </main>
 
     <!-- AUTH MODAL -->
-    <div id="comm-auth-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="comm-auth-title">
+    <div id="comm-auth-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="comm-auth-title">
         <div class="comm-modal">
             <div class="comm-modal-head">
                 <h2 id="comm-auth-title">Sign In to Community</h2>
                 <button type="button" class="comm-chip-btn" data-close-modal="comm-auth-modal">Close</button>
             </div>
             <div class="comm-form-stack">
-                <button type="button" id="comm-google-signin" class="btn btn-primary" style="width:100%;justify-content:center;">Continue with Google</button>
-                <div style="text-align:center;font-size:0.8rem;color:var(--ink-muted);">or use Email &amp; Password</div>
+                <button type="button" id="comm-google-signin" class="btn btn-primary"
+                    style="width:100%;justify-content:center;">Continue with Google</button>
+                <div style="text-align:center;font-size:0.8rem;color:var(--ink-muted);">or use Email &amp; Password
+                </div>
                 <div>
                     <label class="comm-label" for="comm-auth-email">Email</label>
                     <input id="comm-auth-email" type="email" class="comm-input" placeholder="you@store.com">
                 </div>
                 <div>
                     <label class="comm-label" for="comm-auth-password">Password</label>
-                    <input id="comm-auth-password" type="password" class="comm-input" placeholder="Minimum 6 characters">
+                    <input id="comm-auth-password" type="password" class="comm-input"
+                        placeholder="Minimum 6 characters">
                 </div>
                 <div class="comm-actions-row">
-                    <button type="button" id="comm-email-signin" class="btn btn-primary" style="flex:1;justify-content:center;">Sign In</button>
-                    <button type="button" id="comm-email-signup" class="btn btn-glass" style="flex:1;justify-content:center;">Create Account</button>
+                    <button type="button" id="comm-email-signin" class="btn btn-primary"
+                        style="flex:1;justify-content:center;">Sign In</button>
+                    <button type="button" id="comm-email-signup" class="btn btn-glass"
+                        style="flex:1;justify-content:center;">Create Account</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- RULES ACCEPTANCE MODAL -->
-    <div id="comm-rules-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="comm-rules-modal-title">
+    <div id="comm-rules-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="comm-rules-modal-title">
         <div class="comm-modal">
             <div class="comm-modal-head">
                 <h2 id="comm-rules-modal-title">Accept Community Guidelines</h2>
                 <button type="button" class="comm-chip-btn" data-close-modal="comm-rules-modal">Later</button>
             </div>
             <div id="comm-rules-modal-body" class="comm-card-excerpt"></div>
-            <button type="button" id="comm-accept-rules-btn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px;">I Accept &amp; Agree to Follow These Rules</button>
+            <button type="button" id="comm-accept-rules-btn" class="btn btn-primary"
+                style="width:100%;justify-content:center;margin-top:12px;">I Accept &amp; Agree to Follow These
+                Rules</button>
         </div>
     </div>
 
     <!-- NEW / EDIT POST MODAL -->
-    <div id="comm-post-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="comm-post-modal-title">
+    <div id="comm-post-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="comm-post-modal-title">
         <div class="comm-modal">
             <div class="comm-modal-head">
                 <h2 id="comm-post-modal-title">Create Community Post</h2>
@@ -326,7 +337,8 @@
                         <option value="question">Question (Q&amp;A)</option>
                         <option value="idea">Idea &amp; Suggestion</option>
                         <option value="support">Help &amp; Support</option>
-                        <option value="announcement" id="comm-opt-announcement" style="display:none;">Official Announcement (Admin)</option>
+                        <option value="announcement" id="comm-opt-announcement" style="display:none;">Official
+                            Announcement (Admin)</option>
                     </select>
                 </div>
                 <div>
@@ -335,23 +347,28 @@
                 </div>
                 <div>
                     <label class="comm-label" for="comm-post-title">Title</label>
-                    <input id="comm-post-title" type="text" class="comm-input" maxlength="180" required placeholder="Clear, descriptive title">
+                    <input id="comm-post-title" type="text" class="comm-input" maxlength="180" required
+                        placeholder="Clear, descriptive title">
                 </div>
                 <div>
                     <label class="comm-label" for="comm-post-body">Details</label>
-                    <textarea id="comm-post-body" class="comm-textarea" maxlength="15000" required placeholder="Share context, steps, or ideas (never post private customer data or secrets)."></textarea>
+                    <textarea id="comm-post-body" class="comm-textarea" maxlength="15000" required
+                        placeholder="Share context, steps, or ideas (never post private customer data or secrets)."></textarea>
                 </div>
                 <div>
-                    <label class="comm-label" for="comm-post-file">Attach Image (Optional â€¢ JPEG/PNG/WebP, max 2MB)</label>
+                    <label class="comm-label" for="comm-post-file">Attach Image (Optional â€¢ JPEG/PNG/WebP, max
+                        2MB)</label>
                     <input id="comm-post-file" type="file" accept="image/jpeg,image/png,image/webp" class="comm-input">
                 </div>
-                <button type="submit" id="comm-post-submit" class="btn btn-primary" style="justify-content:center;">Publish</button>
+                <button type="submit" id="comm-post-submit" class="btn btn-primary"
+                    style="justify-content:center;">Publish</button>
             </form>
         </div>
     </div>
 
     <!-- REPORT MODAL -->
-    <div id="comm-report-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="comm-report-modal-title">
+    <div id="comm-report-modal" class="comm-modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="comm-report-modal-title">
         <div class="comm-modal">
             <div class="comm-modal-head">
                 <h2 id="comm-report-modal-title">Report Content</h2>
@@ -372,7 +389,8 @@
                 </div>
                 <div>
                     <label class="comm-label" for="comm-report-details">Additional Details</label>
-                    <textarea id="comm-report-details" class="comm-textarea" maxlength="1000" placeholder="Optional context for moderators"></textarea>
+                    <textarea id="comm-report-details" class="comm-textarea" maxlength="1000"
+                        placeholder="Optional context for moderators"></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary" style="justify-content:center;">Submit Report</button>
             </form>

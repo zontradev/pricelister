@@ -73,16 +73,24 @@
         portalState.commSb = window.supabase.createClient(COMM_SB_URL, COMM_SB_KEY, { accessToken: tokenProvider });
     }
 
+    const PILL_CACHE_KEY = 'pl_account_pill_cache_v1';
+
     function injectHeaderButton() {
         const ctaGroup = document.querySelector('.header-cta-group');
         const mobileBtn = document.getElementById('mobile-menu-open');
         if (ctaGroup && !document.getElementById('pl-profile-btn')) {
+            let cached = null;
+            try { cached = JSON.parse(localStorage.getItem(PILL_CACHE_KEY) || 'null'); } catch (_) {}
             const link = document.createElement('a');
             link.href = 'profile.html';
             link.id = 'pl-profile-btn';
             link.className = 'pl-profile-trigger';
             link.style.textDecoration = 'none';
-            link.innerHTML = `<span class="pl-profile-avatar" id="pl-avatar-slot">?</span><span class="pl-profile-label" id="pl-label-slot">Account</span>`;
+            const initLabel = cached?.label || 'Account';
+            const initAvatar = cached?.photoURL
+                ? `<img src="${esc(cached.photoURL)}" alt="">`
+                : esc(cached?.initial || 'U');
+            link.innerHTML = `<span class="pl-profile-avatar" id="pl-avatar-slot">${initAvatar}</span><span class="pl-profile-label" id="pl-label-slot">${esc(initLabel)}</span>`;
             if (mobileBtn) ctaGroup.insertBefore(link, mobileBtn);
             else ctaGroup.appendChild(link);
         }
@@ -94,16 +102,23 @@
         if (!avatar || !label) return;
         const u = portalState.user;
         if (u && !u.isAnonymous) {
-            const name = u.displayName || (u.email ? u.email.split('@')[0] : 'Account');
-            label.textContent = name.length > 14 ? name.slice(0, 14) + '…' : name;
+            const full = u.displayName || (u.email ? u.email.split('@')[0] : 'Account');
+            const shortName = full.length > 14 ? full.slice(0, 14) + '…' : full;
+            const initial = full.slice(0, 1).toUpperCase();
+            if (label.textContent !== shortName) label.textContent = shortName;
             if (u.photoURL) {
-                avatar.innerHTML = `<img src="${esc(u.photoURL)}" alt="">`;
+                const existingImg = avatar.querySelector('img');
+                if (!existingImg || existingImg.getAttribute('src') !== u.photoURL) {
+                    avatar.innerHTML = `<img src="${esc(u.photoURL)}" alt="">`;
+                }
             } else {
-                avatar.textContent = name.slice(0, 1).toUpperCase();
+                avatar.textContent = initial;
             }
+            try { localStorage.setItem(PILL_CACHE_KEY, JSON.stringify({ label: shortName, initial, photoURL: u.photoURL || '' })); } catch (_) {}
         } else {
             label.textContent = 'Account';
             avatar.textContent = 'U';
+            try { localStorage.removeItem(PILL_CACHE_KEY); } catch (_) {}
         }
     }
 
