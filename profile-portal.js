@@ -54,7 +54,7 @@
         mainSb: null,
         commSb: null,
         user: null,
-        platform: 'mobile',
+        workerId: null,
         subData: null,
         subError: null,
         commMember: null
@@ -111,8 +111,9 @@
         if (!portalState.user) return;
         portalState.subError = null;
         try {
-            const [{ data: sub, error: sErr }, { data: comm }] = await Promise.all([
-                portalState.mainSb.rpc('rpc_get_subscription_overview', { p_platform: portalState.platform }),
+            const [{ data: sub, error: sErr }, { data: userRow }, { data: comm }] = await Promise.all([
+                portalState.mainSb.rpc('rpc_get_subscription_overview', { p_platform: 'mobile' }),
+                portalState.mainSb.from('users').select('worker_id').eq('uid', portalState.user.uid).maybeSingle(),
                 portalState.commSb.rpc('rpc_ensure_community_member', {
                     p_display_name: portalState.user.displayName || null,
                     p_avatar_url: portalState.user.photoURL || null
@@ -120,6 +121,7 @@
             ]);
             if (sErr) portalState.subError = sErr.message;
             else portalState.subData = sub;
+            portalState.workerId = userRow?.worker_id || null;
             if (comm?.member) portalState.commMember = comm.member;
         } catch (err) {
             portalState.subError = err?.message || 'Unable to fetch subscription overview.';
@@ -211,7 +213,7 @@
                     <div>
                         <h1 style="margin:0;font-size:1.45rem;font-weight:800;">${esc(u.displayName || m?.display_name || 'Price Lister User')}</h1>
                         <div style="font-size:0.88rem;color:var(--ink-muted);">${esc(u.email || '')}</div>
-                        <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);margin-top:2px;">UID: ${esc(u.uid)}</div>
+                        <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);margin-top:2px;">Worker ID: ${esc(portalState.workerId || 'Pending Sync')}</div>
                     </div>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
@@ -224,18 +226,13 @@
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:18px;">
                 <div class="pl-portal-card" style="padding:20px;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
-                        <div>
-                            <div style="font-size:0.78rem;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Active Subscription (${esc(portalState.platform)})</div>
-                            <div style="font-size:1.45rem;font-weight:800;">${esc(s?.displayName || 'Loading...')}</div>
-                        </div>
-                        <div style="display:flex;gap:6px;">
-                            <button type="button" class="pl-tab-btn ${portalState.platform === 'mobile' ? 'is-active' : ''}" data-pl-plat="mobile">Mobile</button>
-                            <button type="button" class="pl-tab-btn ${portalState.platform === 'web' ? 'is-active' : ''}" data-pl-plat="web">Web</button>
-                        </div>
+                    <div style="margin-bottom:10px;">
+                        <div style="font-size:0.78rem;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Active Subscription Plan</div>
+                        <div style="font-size:1.45rem;font-weight:800;">${esc(s?.displayName || 'Loading...')}</div>
                     </div>
                     <div style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:8px;">
                         Status: <strong>${esc(s?.subscriptionStatus || (portalState.subError ? 'Unavailable' : 'Checking...'))}</strong>
+                        ${s?.billingProvider && s.billingProvider !== 'free_default' ? ` • Purchased via: <strong>${esc(s.billingProvider)}</strong>` : ''}
                         ${s?.billingPeriodEnd ? ` • Renews: ${esc(new Date(s.billingPeriodEnd).toLocaleDateString())}` : ''}
                     </div>
                     ${portalState.subError ? `<p style="color:var(--brand-crimson);font-size:0.84rem;">${esc(portalState.subError)}</p>` : ''}
@@ -279,12 +276,6 @@
                 </div>
             </div>
         `;
-
-        root.querySelectorAll('[data-pl-plat]').forEach((b) => b.addEventListener('click', async () => {
-            portalState.platform = b.getAttribute('data-pl-plat');
-            await loadAccountData();
-            renderFullProfilePage();
-        }));
 
         document.getElementById('pl-signout-btn')?.addEventListener('click', async () => {
             await portalState.fbAuth.signOut();
