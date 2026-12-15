@@ -137,6 +137,7 @@
     border-radius: var(--radius-lg);
     padding: 20px;
     box-shadow: var(--shadow-xs);
+    min-height: 620px;
 }
 
 .comm-controls {
@@ -451,6 +452,31 @@
 .comm-toast.is-visible {
     display: block;
 }
+
+@keyframes comm-shimmer-anim {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+
+.comm-skeleton-card {
+    padding: 16px 18px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+}
+
+.comm-skel-line {
+    height: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-muted) 50%, var(--bg-subtle) 75%);
+    background-size: 800px 100%;
+    animation: comm-shimmer-anim 1.35s infinite linear;
+}
+
+.comm-skel-line.is-title { height: 18px; width: 58%; }
+.comm-skel-line.is-short { width: 34%; }
+.comm-skel-line.is-full { width: 96%; margin-bottom: 6px; }
 
 @media (max-width: 960px) {
     .comm-layout,

@@ -177,6 +177,20 @@
     background: var(--bg-surface);
 }
 
+@keyframes pl-shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+
+.pl-skel-line {
+    height: 13px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-muted) 50%, var(--bg-subtle) 75%);
+    background-size: 800px 100%;
+    animation: pl-shimmer 1.35s infinite linear;
+}
+
 @media (max-width: 640px) {
     .pl-profile-label {
         display: none;

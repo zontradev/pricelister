@@ -11,6 +11,41 @@
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
+-- Auto-upgrade guard: if legacy pre-Firebase UUID community tables exist,
+-- replace them cleanly with Firebase-UID (TEXT) schema; otherwise preserve all data.
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = 'community_members'
+          AND column_name = 'user_id'
+          AND data_type = 'uuid'
+    ) THEN
+        DROP TABLE IF EXISTS
+            public.community_user_blocks,
+            public.community_messages,
+            public.community_conversation_members,
+            public.community_conversations,
+            public.community_notifications,
+            public.community_restrictions,
+            public.community_moderation_actions,
+            public.community_reports,
+            public.community_bookmarks,
+            public.community_reactions,
+            public.community_comments,
+            public.community_discussion_media,
+            public.community_discussions,
+            public.community_rule_acceptances,
+            public.community_rules,
+            public.community_categories,
+            public.community_members,
+            public.community_rate_limits,
+            public.community_settings
+        CASCADE;
+    END IF;
+END $$;
+
 -- ----------------------------------------------------------------------------
 -- 0. FIREBASE JWT IDENTITY HELPERS
 -- ----------------------------------------------------------------------------
@@ -103,6 +138,7 @@ CREATE TABLE IF NOT EXISTS public.community_members (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+ALTER TABLE public.community_members ADD COLUMN IF NOT EXISTS email TEXT NOT NULL DEFAULT '';
 CREATE INDEX IF NOT EXISTS idx_comm_members_role ON public.community_members(role);
 CREATE INDEX IF NOT EXISTS idx_comm_members_public ON public.community_members(is_public_profile, display_name);
 
@@ -156,11 +192,19 @@ CREATE TABLE IF NOT EXISTS public.community_discussions (
     accepted_comment_id UUID,
     likes_count INT NOT NULL DEFAULT 0,
     comments_count INT NOT NULL DEFAULT 0,
+    is_seeded BOOLEAN NOT NULL DEFAULT FALSE,
+    seed_key TEXT UNIQUE,
+    content_source TEXT NOT NULL DEFAULT 'user' CHECK (content_source IN ('user', 'system')),
+    is_archived BOOLEAN NOT NULL DEFAULT FALSE,
     deleted_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-CREATE INDEX IF NOT EXISTS idx_comm_disc_feed ON public.community_discussions(is_pinned DESC, created_at DESC) WHERE deleted_at IS NULL;
+ALTER TABLE public.community_discussions ADD COLUMN IF NOT EXISTS is_seeded BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE public.community_discussions ADD COLUMN IF NOT EXISTS seed_key TEXT UNIQUE;
+ALTER TABLE public.community_discussions ADD COLUMN IF NOT EXISTS content_source TEXT NOT NULL DEFAULT 'user';
+ALTER TABLE public.community_discussions ADD COLUMN IF NOT EXISTS is_archived BOOLEAN NOT NULL DEFAULT FALSE;
+CREATE INDEX IF NOT EXISTS idx_comm_disc_feed ON public.community_discussions(is_pinned DESC, created_at DESC) WHERE deleted_at IS NULL AND is_archived = FALSE;
 CREATE INDEX IF NOT EXISTS idx_comm_disc_type ON public.community_discussions(post_type, created_at DESC) WHERE deleted_at IS NULL;
 CREATE INDEX IF NOT EXISTS idx_comm_disc_cat ON public.community_discussions(category_id, created_at DESC) WHERE deleted_at IS NULL;
 CREATE INDEX IF NOT EXISTS idx_comm_disc_author ON public.community_discussions(author_id, created_at DESC) WHERE deleted_at IS NULL;
@@ -292,15 +336,32 @@ CREATE TABLE IF NOT EXISTS public.community_user_blocks (
     PRIMARY KEY (blocker_id, blocked_id)
 );
 
+CREATE TABLE IF NOT EXISTS public.community_settings (
+    setting_key TEXT PRIMARY KEY,
+    setting_value JSONB NOT NULL DEFAULT '{}'::jsonb,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- ----------------------------------------------------------------------------
--- 7. SEED INITIAL CATEGORIES & RULES (Idempotent)
+-- 7. SEED SYSTEM IDENTITY, DEFAULT CATEGORIES, RULES & 12 SAMPLE DISCUSSIONS
 -- ----------------------------------------------------------------------------
+INSERT INTO public.community_settings (setting_key, setting_value)
+VALUES ('content_mode', jsonb_build_object('mode', 'DEMO'))
+ON CONFLICT (setting_key) DO NOTHING;
+
+INSERT INTO public.community_members (user_id, email, display_name, role, membership_status, is_public_profile, show_activity)
+VALUES ('system_community_team', 'community@pricelister.com', 'Price Lister Community Team', 'ADMIN', 'ACTIVE', FALSE, FALSE)
+ON CONFLICT (user_id) DO NOTHING;
+
 INSERT INTO public.community_categories (slug, name, description, sort_order) VALUES
     ('general', 'General Discussion', 'Store operations, workflows, and merchant peer discussions', 1),
-    ('pos-billing', 'POS & Billing', 'Customer invoices, B2B wholesale billing, tax, and receipts', 2),
-    ('inventory-sync', 'Inventory & Sync', 'Catalog organization, barcodes, stock alerts, and cloud sync', 3),
-    ('feature-ideas', 'Ideas & Suggestions', 'Product feedback, workflow requests, and roadmap ideas', 4),
-    ('help-support', 'Help & Support', 'Troubleshooting, setup help, and community Q&A', 5)
+    ('questions-answers', 'Questions & Answers', 'Ask questions and share verified solutions with the community', 2),
+    ('announcements', 'Announcements', 'Official updates, guidelines, and platform notices', 3),
+    ('feature-ideas', 'Product & Feature Feedback', 'Share suggestions, feature requests, and workflow ideas', 4),
+    ('tips-tutorials', 'Tips & Tutorials', 'Guides, keyboard shortcuts, and helpful operational workflows', 5),
+    ('help-support', 'Help & Support', 'Troubleshooting, getting started, and issue reporting', 6),
+    ('news-updates', 'News & Updates', 'Release highlights and ecosystem news across platforms', 7),
+    ('community-showcase', 'Community Showcase', 'Share your store setup, workflows, and wins', 8)
 ON CONFLICT (slug) DO NOTHING;
 
 INSERT INTO public.community_rules (version, title, content, is_mandatory, is_active) VALUES
@@ -308,6 +369,56 @@ INSERT INTO public.community_rules (version, title, content, is_mandatory, is_ac
      E'1. Respectful & Constructive Conduct: Treat fellow store owners, operators, and team members with professionalism.\n2. Protect Confidential Business Data: Never post customer phone numbers, private invoices, API keys, or sensitive credentials.\n3. No Spam or Self-Promotion: Keep discussions focused on Price Lister workflows, retail/wholesale operations, and support.\n4. Accurate Q&A & Bug Reports: Share clear steps, platform details (Android, Desktop, Web, iOS), and helpful context.\n5. Moderation & Enforcement: Violations may result in content removal, temporary restriction, or community suspension.',
      TRUE, TRUE)
 ON CONFLICT (version) DO NOTHING;
+
+DO $$
+DECLARE
+    v_cat_gen UUID := (SELECT id FROM public.community_categories WHERE slug = 'general' LIMIT 1);
+    v_cat_qa UUID := (SELECT id FROM public.community_categories WHERE slug = 'questions-answers' LIMIT 1);
+    v_cat_ann UUID := (SELECT id FROM public.community_categories WHERE slug = 'announcements' LIMIT 1);
+    v_cat_fb UUID := (SELECT id FROM public.community_categories WHERE slug = 'feature-ideas' LIMIT 1);
+    v_cat_tips UUID := (SELECT id FROM public.community_categories WHERE slug = 'tips-tutorials' LIMIT 1);
+    v_cat_sup UUID := (SELECT id FROM public.community_categories WHERE slug = 'help-support' LIMIT 1);
+BEGIN
+    INSERT INTO public.community_discussions (author_id, category_id, post_type, title, body, is_pinned, is_seeded, seed_key, content_source)
+    VALUES
+        ('system_community_team', v_cat_ann, 'announcement', 'Welcome to Our Community!',
+         'Welcome! This is our official community space where members can communicate, exchange ideas, ask questions, share experiences, and help each other. Please read our Community Guidelines before participating. We look forward to building a helpful and respectful community together.',
+         TRUE, TRUE, 'post_01_welcome', 'system'),
+        ('system_community_team', v_cat_gen, 'discussion', 'Let''s Get to Know Each Other!',
+         'Introduce yourself to the community. Tell us a little about your interests, what brings you here, and what you hope to learn or contribute.',
+         FALSE, TRUE, 'post_02_introduce', 'system'),
+        ('system_community_team', v_cat_fb, 'idea', 'What Would You Like to See Improved?',
+         'We value your feedback. Share your suggestions, feature requests, and ideas that could improve your experience with our platform.',
+         FALSE, TRUE, 'post_03_feedback', 'system'),
+        ('system_community_team', v_cat_sup, 'support', 'Need Help Getting Started?',
+         'New here? Ask your questions about using the platform. Experienced members can share helpful tips and guide newcomers.',
+         FALSE, TRUE, 'post_04_getting_started', 'system'),
+        ('system_community_team', v_cat_gen, 'discussion', 'Share Your Experience With the Community',
+         'Have you discovered something useful recently? Share your experience, recommendations, or lessons learned.',
+         FALSE, TRUE, 'post_05_experience', 'system'),
+        ('system_community_team', v_cat_qa, 'question', 'Ask Your Questions Here',
+         'Have a question? Start a discussion and provide enough detail so other members can understand and help you.',
+         FALSE, TRUE, 'post_06_qa', 'system'),
+        ('system_community_team', v_cat_tips, 'discussion', 'Share Your Best Tips and Tutorials',
+         'Share useful guides, workflows, shortcuts, and tutorials that could help other members.',
+         FALSE, TRUE, 'post_07_tips', 'system'),
+        ('system_community_team', v_cat_fb, 'idea', 'Help Us Build a Better Community',
+         'What features, discussion categories, or community improvements would make this space more useful?',
+         FALSE, TRUE, 'post_08_improve', 'system'),
+        ('system_community_team', v_cat_tips, 'discussion', 'Share Useful Resources',
+         'Found a useful article, learning resource, or tool? Share it with a short explanation of why other members might find it valuable.',
+         FALSE, TRUE, 'post_09_resources', 'system'),
+        ('system_community_team', v_cat_ann, 'announcement', 'Please Review Our Community Guidelines',
+         'Please review our community rules before creating discussions or interacting with other members. Respectful communication and constructive participation are expected.',
+         TRUE, TRUE, 'post_10_guidelines', 'system'),
+        ('system_community_team', v_cat_sup, 'support', 'How to Report a Problem or Issue',
+         'If you encounter inappropriate content, suspicious activity, or a technical issue, use the appropriate reporting feature so our team can review it.',
+         FALSE, TRUE, 'post_11_report', 'system'),
+        ('system_community_team', v_cat_gen, 'discussion', 'What Are You Working on This Week?',
+         'Share your current projects, goals, or something interesting you''re learning. Let''s inspire each other.',
+         FALSE, TRUE, 'post_12_weekly', 'system')
+    ON CONFLICT (seed_key) DO NOTHING;
+END $$;
 
 -- ----------------------------------------------------------------------------
 -- 8. AUTHORIZATION HELPERS & SERVER-ENFORCED RPCs
@@ -446,6 +557,12 @@ BEGIN
     END IF;
     IF v_type = 'announcement' AND v_mem.role <> 'ADMIN' THEN
         RAISE EXCEPTION 'Only Admins can publish official announcements.' USING ERRCODE = '42501';
+    END IF;
+    IF p_category_id IS NOT NULL AND v_mem.role <> 'ADMIN' AND EXISTS (
+        SELECT 1 FROM public.community_categories c
+        WHERE c.id = p_category_id AND c.slug IN ('announcements', 'community-showcase')
+    ) THEN
+        RAISE EXCEPTION 'Only Admins/Developers can post in Announcements or Community Showcase.' USING ERRCODE = '42501';
     END IF;
     IF COALESCE(p_is_pinned, FALSE) AND v_mem.role NOT IN ('ADMIN', 'MODERATOR') THEN
         RAISE EXCEPTION 'Only Moderators or Admins can pin discussions.' USING ERRCODE = '42501';
@@ -782,6 +899,53 @@ BEGIN
 END;
 $$;
 
+CREATE OR REPLACE FUNCTION public.rpc_admin_set_community_mode(p_mode TEXT)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_uid TEXT := public.community_auth_uid();
+    v_mode TEXT := upper(trim(COALESCE(p_mode, 'DEMO')));
+BEGIN
+    IF v_uid IS NULL OR public.community_caller_role() <> 'ADMIN' THEN
+        RAISE EXCEPTION 'Only Admins can change community environment mode.' USING ERRCODE = '42501';
+    END IF;
+    IF v_mode NOT IN ('DEMO', 'PRODUCTION') THEN
+        RAISE EXCEPTION 'Mode must be DEMO or PRODUCTION.';
+    END IF;
+    INSERT INTO public.community_settings (setting_key, setting_value, updated_at)
+    VALUES ('content_mode', jsonb_build_object('mode', v_mode), NOW())
+    ON CONFLICT (setting_key) DO UPDATE SET setting_value = jsonb_build_object('mode', v_mode), updated_at = NOW();
+    RETURN jsonb_build_object('mode', v_mode);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.rpc_admin_manage_seeded_post(p_discussion_id UUID, p_action TEXT)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+    v_uid TEXT := public.community_auth_uid();
+    v_act TEXT := upper(trim(COALESCE(p_action, 'ARCHIVE')));
+BEGIN
+    IF v_uid IS NULL OR public.community_caller_role() <> 'ADMIN' THEN
+        RAISE EXCEPTION 'Only Admins can manage seeded content.' USING ERRCODE = '42501';
+    END IF;
+    IF v_act = 'ARCHIVE' THEN
+        UPDATE public.community_discussions SET is_archived = TRUE, updated_at = NOW() WHERE id = p_discussion_id AND is_seeded = TRUE;
+    ELSIF v_act = 'RESTORE' THEN
+        UPDATE public.community_discussions SET is_archived = FALSE, deleted_at = NULL, updated_at = NOW() WHERE id = p_discussion_id AND is_seeded = TRUE;
+    ELSIF v_act = 'DELETE' THEN
+        UPDATE public.community_discussions SET deleted_at = NOW(), updated_at = NOW() WHERE id = p_discussion_id AND is_seeded = TRUE;
+    END IF;
+    RETURN jsonb_build_object('ok', TRUE, 'action', v_act);
+END;
+$$;
+
 -- ----------------------------------------------------------------------------
 -- 9. ROW LEVEL SECURITY POLICIES (Firebase JWT via community_auth_uid())
 -- ----------------------------------------------------------------------------
@@ -789,7 +953,7 @@ DO $$
 DECLARE
     v_tbl TEXT;
     v_tables TEXT[] := ARRAY[
-        'community_rate_limits', 'community_members', 'community_rules', 'community_rule_acceptances',
+        'community_settings', 'community_rate_limits', 'community_members', 'community_rules', 'community_rule_acceptances',
         'community_categories', 'community_discussions', 'community_discussion_media',
         'community_comments', 'community_reactions', 'community_bookmarks',
         'community_reports', 'community_moderation_actions', 'community_restrictions',
@@ -837,8 +1001,24 @@ CREATE POLICY p_comm_cats_read ON public.community_categories FOR SELECT TO anon
 DROP POLICY IF EXISTS p_comm_cats_admin ON public.community_categories;
 CREATE POLICY p_comm_cats_admin ON public.community_categories FOR ALL TO anon, authenticated USING (public.community_caller_role() = 'ADMIN') WITH CHECK (public.community_caller_role() = 'ADMIN');
 
+DROP POLICY IF EXISTS p_comm_settings_read ON public.community_settings;
+CREATE POLICY p_comm_settings_read ON public.community_settings FOR SELECT TO anon, authenticated USING (TRUE);
+
 DROP POLICY IF EXISTS p_comm_disc_read ON public.community_discussions;
-CREATE POLICY p_comm_disc_read ON public.community_discussions FOR SELECT TO anon, authenticated USING (deleted_at IS NULL);
+CREATE POLICY p_comm_disc_read ON public.community_discussions FOR SELECT TO anon, authenticated USING (
+    deleted_at IS NULL
+    AND (
+        public.community_caller_role() IN ('ADMIN', 'MODERATOR')
+        OR (
+            is_archived = FALSE
+            AND (
+                is_seeded = FALSE
+                OR seed_key IN ('post_01_welcome', 'post_10_guidelines')
+                OR COALESCE((SELECT setting_value ->> 'mode' FROM public.community_settings WHERE setting_key = 'content_mode'), 'DEMO') = 'DEMO'
+            )
+        )
+    )
+);
 DROP POLICY IF EXISTS p_comm_disc_author_upd ON public.community_discussions;
 CREATE POLICY p_comm_disc_author_upd ON public.community_discussions FOR UPDATE TO anon, authenticated USING (author_id = public.community_auth_uid() OR public.community_caller_role() IN ('ADMIN', 'MODERATOR')) WITH CHECK (author_id = public.community_auth_uid() OR public.community_caller_role() IN ('ADMIN', 'MODERATOR'));
 
@@ -905,4 +1085,5 @@ GRANT EXECUTE ON FUNCTION public.community_auth_uid(), public.community_auth_ema
     public.rpc_toggle_bookmark(UUID), public.rpc_accept_answer(UUID, UUID),
     public.rpc_submit_report(TEXT, TEXT, TEXT, TEXT), public.rpc_moderate_content(TEXT, TEXT, TEXT, TEXT, UUID),
     public.rpc_moderate_member(TEXT, TEXT, TEXT, INT, TEXT), public.rpc_publish_community_rule(TEXT, TEXT, BOOLEAN),
+    public.rpc_admin_set_community_mode(TEXT), public.rpc_admin_manage_seeded_post(UUID, TEXT),
     public.rpc_start_or_get_dm(TEXT), public.rpc_send_dm(UUID, TEXT) TO anon, authenticated;
